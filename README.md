@@ -1,6 +1,6 @@
 # iac-llm-review
 
-Experiment harness for **"Comparing LLM Reviewers with Rule-Based Scanners for Terraform Security"** (IntelliSecAI 2027).
+Experiment harness for **"Do IaC Security Reviewers Agree? Rule Coverage,Renaming Robustness and Reference Tests for Checkov, Trivy and an LLM"** (IntelliSecAI 2027).
 It compares an LLM reviewer (Anthropic API) with Checkov and Trivy on TerraGoat, KICS test samples and mutated variants.
 The study is an agreement study: there are no per-resource ground-truth labels.
 
