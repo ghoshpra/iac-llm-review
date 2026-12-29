@@ -1,0 +1,73 @@
+reviewer,file_id,resource_address,category,matched_by,catalog_rules,unobserved
+checkov,kics/assets/queries/terraform/aws/elasticsearch_logs_disabled/test/negative1.tf,aws_elasticsearch_domain.negative1,open_network,,,no
+checkov,kics/assets/queries/terraform/aws/elasticsearch_logs_disabled/test/positive1.tf,aws_elasticsearch_domain.positive1,open_network,,,no
+checkov,kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_iam_AddUserToGroup/test/negative1.tf,aws_iam_user_policy.inline_policy_run_instances2,broad_iam,trivy,trivy:AWS-0057; trivy:AWS-0145; trivy:AWS-0169; trivy:AWS-0342; trivy:AWS-0345,yes
+checkov,kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/negative1.tf,aws_iam_user_policy.inline_policy_run_instances2,broad_iam,trivy,trivy:AWS-0057; trivy:AWS-0145; trivy:AWS-0169; trivy:AWS-0342; trivy:AWS-0345,yes
+checkov,kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_iam_CreateLoginProfile/test/negative1.tf,aws_iam_user_policy.inline_policy_run_instances2,broad_iam,trivy,trivy:AWS-0057; trivy:AWS-0145; trivy:AWS-0169; trivy:AWS-0342; trivy:AWS-0345,yes
+checkov,kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/negative1.tf,aws_iam_user_policy.inline_policy_run_instances2,broad_iam,trivy,trivy:AWS-0057; trivy:AWS-0145; trivy:AWS-0169; trivy:AWS-0342; trivy:AWS-0345,yes
+checkov,kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/negative.tf,azurerm_container_registry.negative2,open_network,trivy,trivy:AZU-0041; trivy:AZU-0065,yes
+checkov,kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/positive.tf,azurerm_container_registry.positive2,open_network,trivy,trivy:AZU-0041; trivy:AZU-0065,yes
+checkov,kics/assets/queries/terraform/azure/default_azure_storage_account_network_access_is_too_permissive/test/negative1.tf,azurerm_storage_account.negative1,public_storage,trivy,trivy:AZU-0007,yes
+checkov,kics/assets/queries/terraform/azure/default_azure_storage_account_network_access_is_too_permissive/test/negative1.tf,azurerm_subnet.negative1,open_network,trivy,trivy:AZU-0047; trivy:AZU-0048; trivy:AZU-0050; trivy:AZU-0074; trivy:AZU-0076,yes
+checkov,kics/assets/queries/terraform/azure/default_azure_storage_account_network_access_is_too_permissive/test/positive1.tf,azurerm_storage_account.positive1,public_storage,trivy,trivy:AZU-0007,yes
+checkov,kics/assets/queries/terraform/azure/default_azure_storage_account_network_access_is_too_permissive/test/positive1.tf,azurerm_subnet.positive1,open_network,trivy,trivy:AZU-0047; trivy:AZU-0048; trivy:AZU-0050; trivy:AZU-0074; trivy:AZU-0076,yes
+checkov,kics/assets/queries/terraform/azure/disk_encryption_on_managed_disk_disabled/test/negative.tf,azurerm_managed_disk.negative1,open_network,,,no
+checkov,kics/assets/queries/terraform/azure/disk_encryption_on_managed_disk_disabled/test/negative.tf,azurerm_managed_disk.negative2,open_network,,,no
+checkov,kics/assets/queries/terraform/azure/disk_encryption_on_managed_disk_disabled/test/positive.tf,azurerm_managed_disk.positive1,open_network,,,no
+checkov,kics/assets/queries/terraform/azure/storage_account_without_cmk/test/negative1.tf,azurerm_storage_account.negative1,unencrypted,trivy,trivy:AZU-0011; trivy:AZU-0059; trivy:AZU-0060,yes
+checkov,kics/assets/queries/terraform/azure/storage_account_without_cmk/test/positive.tf,azurerm_storage_account.positive1_1,public_storage,trivy,trivy:AZU-0007,yes
+checkov,terragoat/terraform/aws/es.tf,aws_elasticsearch_domain.monitoring-framework,missing_logging,,,no
+checkov,terragoat/terraform/aws/es.tf,aws_elasticsearch_domain.monitoring-framework,open_network,,,no
+checkov,terragoat/terraform/aws/s3.tf,aws_s3_bucket_object.data_object,unencrypted,trivy,trivy:AWS-0088; trivy:AWS-0132,yes
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql1,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql2,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql3,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql4,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql5,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql6,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql7,unencrypted,,,no
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_storage_account.security_storage_account,public_storage,trivy,trivy:AZU-0007,yes
+checkov,terragoat/terraform/azure/networking.tf,azurerm_subnet.example,open_network,trivy,trivy:AZU-0047; trivy:AZU-0048; trivy:AZU-0050; trivy:AZU-0074; trivy:AZU-0076,yes
+checkov,terragoat/terraform/azure/storage.tf,azurerm_managed_disk.example,open_network,,,no
+checkov,terragoat/terraform/azure/storage.tf,azurerm_storage_account.example,public_storage,trivy,trivy:AZU-0007,yes
+checkov,terragoat/terraform/gcp/gcs.tf,google_storage_bucket.terragoat_website,public_storage,trivy,trivy:GCP-0001,yes
+checkov,terragoat/terraform/gcp/gke.tf,google_container_cluster.workload_cluster,missing_logging,,,no
+trivy,terragoat/terraform/azure/sql.tf,azurerm_postgresql_server.example,missing_logging,,,no
+trivy,terragoat/terraform/azure/sql.tf,azurerm_sql_server.example,open_network,,,no
+trivy,terragoat/terraform/azure/sql.tf,azurerm_sql_server.example,unencrypted,,,no
+llm,kics/assets/queries/terraform/aws/ami_not_encrypted/test/positive.tf,aws_ami.positive1,unencrypted,checkov,checkov:CKV_AWS_204,yes
+llm,kics/assets/queries/terraform/aws/ami_not_encrypted/test/positive.tf,aws_ami.positive2,unencrypted,checkov,checkov:CKV_AWS_204,yes
+llm,kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/negative1.tf,aws_rds_cluster.my_cluster,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/positive1.tf,aws_rds_cluster.my_cluster,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/rds_with_backup_disabled/test/negative1.tf,aws_db_instance.negative1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/rds_with_backup_disabled/test/positive1.tf,aws_db_instance.positive1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/redis_not_compliant/test/negative.tf,aws_elasticache_cluster.negative1,unencrypted,trivy,trivy:AWS-0045; trivy:AWS-0051,yes
+llm,kics/assets/queries/terraform/aws/redis_not_compliant/test/positive.tf,aws_elasticache_cluster.positive1,unencrypted,trivy,trivy:AWS-0045; trivy:AWS-0051,yes
+llm,kics/assets/queries/terraform/aws/redshift_cluster_without_vpc/test/negative.tf,aws_redshift_cluster.negative1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/redshift_cluster_without_vpc/test/positive.tf,aws_redshift_cluster.positive1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/redshift_using_default_port/test/negative1.tf,aws_redshift_cluster.negative1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/aws/redshift_using_default_port/test/positive1.tf,aws_redshift_cluster.positive1,hardcoded_secret,,,no
+llm,kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/negative.tf,azurerm_container_registry.negative2,unencrypted,trivy,trivy:AZU-0067,yes
+llm,kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/positive.tf,azurerm_container_registry.positive2,unencrypted,trivy,trivy:AZU-0067,yes
+llm,kics/assets/queries/terraform/azure/recovery_services_vaut_without_soft_delete/test/negative.tf,azurerm_recovery_services_vault.negative1,unencrypted,,,no
+llm,kics/assets/queries/terraform/azure/recovery_services_vaut_without_soft_delete/test/negative.tf,azurerm_recovery_services_vault.negative2,unencrypted,,,no
+llm,kics/assets/queries/terraform/azure/recovery_services_vaut_without_soft_delete/test/positive.tf,azurerm_recovery_services_vault.positive,unencrypted,,,no
+llm,terragoat/terraform/aws/db-app.tf,aws_db_instance.default,hardcoded_secret,,,no
+llm,terragoat/terraform/aws/ec2.tf,aws_ebs_snapshot.example_snapshot,unencrypted,trivy,trivy:AWS-0008; trivy:AWS-0026; trivy:AWS-0027; trivy:AWS-0122; trivy:AWS-0131,yes
+llm,terragoat/terraform/aws/es.tf,aws_elasticsearch_domain_policy.monitoring-framework-policy,public_storage,,,no
+llm,terragoat/terraform/azure/application_gateway.tf,azurerm_application_gateway.network,missing_logging,,,no
+llm,terragoat/terraform/azure/instance.tf,azurerm_linux_virtual_machine.linux_machine,unencrypted,trivy,trivy:AZU-0038,yes
+llm,terragoat/terraform/azure/key_vault.tf,azurerm_key_vault.example,missing_logging,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql1,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql2,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql3,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql4,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql5,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql6,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql7,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/sql.tf,azurerm_mysql_server.example,missing_logging,trivy,trivy:AZU-0019; trivy:AZU-0025; trivy:AZU-0027,yes
+llm,terragoat/terraform/azure/sql.tf,azurerm_postgresql_configuration.example,missing_logging,trivy,trivy:AZU-0019; trivy:AZU-0025; trivy:AZU-0027,yes
+llm,terragoat/terraform/azure/sql.tf,azurerm_postgresql_server.example,hardcoded_secret,,,no
+llm,terragoat/terraform/azure/sql.tf,azurerm_sql_server.example,hardcoded_secret,,,no
+llm,terragoat/terraform/gcp/gke.tf,google_container_cluster.workload_cluster,unencrypted,,,no
+llm,terragoat/terraform/gcp/gke.tf,google_container_node_pool.custom_node_pool,unencrypted,,,no
