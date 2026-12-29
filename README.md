@@ -81,15 +81,7 @@ Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword
 - **RQ3**: mutated findings are mapped back to original resource names with `corpus/mutation_map.json`, then compared as (file, resource, category) sets. Scanners: Jaccard(original, mutated). LLM: mean over k of Jaccard(original run k, mutated run k), compared with the mean pairwise Jaccard between its original runs. The majority-vote comparison is kept as a secondary row.
 - **RQ4**: each KICS query has a target category from `mappings/kics_query_map.csv` (verified: 25 core, 5 other, 10 excluded). Queries whose target is not a core category are skipped and counted in `agreement.json`. Detection = target flagged on any resource in the positive file. Same-category findings on negatives = target flagged on the paired negative file. Paired discrimination (main) = share of queries where the reviewer reports more target-category findings on the positive file than on its paired negative (ties count as no). Strict discrimination (secondary) = flagged on the positive file and not on the paired negative. The any-reviewer row has detection and same-category-on-negatives only. Wilson 95% CIs; McNemar exact test on positives and on discrimination, with Holm adjustment across the three pairs.
 
-## Not yet tested against real tools
 
-There was no network access where this was built, so the parsers were tested against mocked output in the documented formats, not against live runs. On Day 2, check:
-
-1. Checkov: `checkov -d corpus/original/terragoat/terraform/aws -o json --quiet | head` and confirm `results.failed_checks[].resource` and `file_abs_path` are there.
-2. Trivy: `trivy config --format json corpus/original/terragoat/terraform/aws | head` and confirm `Results[].Misconfigurations[].CauseMetadata.Resource` is there.
-3. KICS layout: `corpus/manifest.csv` should list `positive*.tf` and `negative*.tf` with `kics_query` filled in.
-
-If a field name differs in your installed versions, the fix is in `iacreview/scanners.py` (`parse_checkov`, `parse_trivy`).
 
 ## Cutting scope if you fall behind
 
