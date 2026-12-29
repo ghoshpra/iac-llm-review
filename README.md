@@ -1,6 +1,6 @@
 # iac-llm-review
 
-Experiment harness for **"Do IaC Security Reviewers Agree? Rule Coverage,Renaming Robustness and Reference Tests for Checkov, Trivy and an LLM"** (IntelliSecAI 2027).
+Experiment harness for **"Do IaC Security Reviewers Agree? Rule Coverage, Renaming Robustness and Reference Tests for Checkov, Trivy and an LLM"** (IntelliSecAI 2027).
 It compares an LLM reviewer (Anthropic API) with Checkov and Trivy on TerraGoat, KICS test samples and mutated variants.
 The study is an agreement study: there are no per-resource ground-truth labels.
 
@@ -56,7 +56,7 @@ Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword
 | KICS per-file outcomes (for checking the query map) | `results/keyword_scoped/agreement_kics_files.csv` |
 | Cost and time per file | `results/keyword_scoped/cost_latency.csv` (LLM cost is per file per run) |
 | All numbers in one file | `results/keyword_scoped/agreement.json` |
-| Rule-map audit: your labels vs. the manual map, overall and per category | `mappings/rule_map_audit.csv` → `results/rule_map_agreement.csv` |
+| Rule-map audit: your labels vs. the  map, overall and per category | `mappings/rule_map_audit.csv` → `results/rule_map_agreement.csv` |
 
 ### Variants and sensitivity runs
 
