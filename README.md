@@ -81,12 +81,7 @@ Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword
 - **RQ3**: mutated findings are mapped back to original resource names with `corpus/mutation_map.json`, then compared as (file, resource, category) sets. Scanners: Jaccard(original, mutated). LLM: mean over k of Jaccard(original run k, mutated run k), compared with the mean pairwise Jaccard between its original runs. The majority-vote comparison is kept as a secondary row.
 - **RQ4**: each KICS query has a target category from `mappings/kics_query_map.csv` (verified: 25 core, 5 other, 10 excluded). Queries whose target is not a core category are skipped and counted in `agreement.json`. Detection = target flagged on any resource in the positive file. Same-category findings on negatives = target flagged on the paired negative file. Paired discrimination (main) = share of queries where the reviewer reports more target-category findings on the positive file than on its paired negative (ties count as no). Strict discrimination (secondary) = flagged on the positive file and not on the paired negative. The any-reviewer row has detection and same-category-on-negatives only. Wilson 95% CIs; McNemar exact test on positives and on discrimination, with Holm adjustment across the three pairs.
 
-
-
-## Cutting scope if you fall behind
-
-In `config.yaml`: lower `sources.kics.max_queries`; use `--tools checkov`.
-
 ## Note on paths
 
 File paths stored in `runs/` are relative to the project root, so run all `python iacr.py ...` commands from this folder.
+:
