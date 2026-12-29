@@ -18,7 +18,7 @@ Edit `config.yaml`: set `llm.model` to the exact model ID you use, and the two `
 
 ## Pipeline
 
-The commands below run the default configuration (manual rule map, output in `results/`). To reproduce the headline, add `--variant keyword_scoped` to the `normalize`, `agreement` and `figures` commands; their output then goes to `results/keyword_scoped/`.
+The commands below run the default configuration (AI-assisted rule map, output in `results/`). To reproduce the headline, add `--variant keyword_scoped` to the `normalize`, `agreement` and `figures` commands; their output then goes to `results/keyword_scoped/`.
 
 | Step | Command | What it does | Output |
 |---|---|---|---|
@@ -31,12 +31,12 @@ The commands below run the default configuration (manual rule map, output in `re
 | 3 | *(you)* | Review `rule_map_suggested.csv`; copy corrected rows into `mappings/rule_map.csv`; run `normalize` again | |
 | 4 | `python iacr.py [--variant keyword_scoped] agreement` | Agreement study RQ1–RQ4 and cost. First run also writes `mappings/kics_query_map.csv` | `agreement_*.csv`, `agreement.json`, `cost_latency.csv`, `kics_query_map_used.csv` |
 | 4 | *(you)* | Check the `category` column of `mappings/kics_query_map.csv`, then run `agreement` again | |
-| 4 | `python iacr.py audit` | Writes a blind audit sample of 80 rules once (proportional by category, seed 42). Scores your labels against the manual rule map | `mappings/rule_map_audit.csv`, `results/rule_map_agreement.csv` |
+| 4 | `python iacr.py audit` | Writes a blind audit sample of 80 rules once (proportional by category, seed 42). Scores your labels against the AI-assisted rule map | `mappings/rule_map_audit.csv`, `results/rule_map_agreement.csv` |
 | 5 | `python iacr.py [--variant keyword_scoped] figures` | Fig. 1 and Fig. 2 at IEEE column width | `figures/*.pdf` |
 
 ## Where the paper's numbers come from
 
-Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword_scoped/`, except the rule-map audit, which compares your labels with the manual rule map in `results/`.
+Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword_scoped/`, except the rule-map audit, which compares your labels with the AI-assisted rule map in `results/`.
 
 | Paper | File |
 |---|---|
@@ -62,7 +62,7 @@ Headline: the keyword-scoped rule map. All paper numbers are in `results/keyword
 
 | Run | Command | Folder |
 |---|---|---|
-| Manual rule map (default configuration) | `python iacr.py agreement` | `results/` |
+| AI-assisted rule map (default configuration) | `python iacr.py agreement` | `results/` |
 | Keyword-only rule map: no scope exclusions | `--variant keyword_only` | `results/keyword_only/` |
 | RQ4 sensitivity: keyword-scoped rule map with the original keyword-generated KICS map | `--variant keyword_scoped_keyword_kics` | `results/keyword_scoped_keyword_kics/` |
 | Earlier keyword-only run with the original keyword KICS map (superseded by `results/keyword_only/`) | | `results/keyword_mapping/` |
