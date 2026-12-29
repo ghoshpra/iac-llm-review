@@ -1,0 +1,628 @@
+{
+  "n_resources": 301,
+  "scope": "core (6 named categories; 'other' excluded)",
+  "llm_hallucinated_findings_excluded": {
+    "original": 3,
+    "mutated": 6
+  },
+  "rq1": {
+    "resource": [
+      {
+        "comparison": "checkov vs trivy",
+        "n_resources": 301,
+        "pct_agreement": 0.8272,
+        "cohen_kappa": 0.6599,
+        "fleiss_kappa": null
+      },
+      {
+        "comparison": "checkov vs llm",
+        "n_resources": 301,
+        "pct_agreement": 0.8571,
+        "cohen_kappa": 0.7077,
+        "fleiss_kappa": null
+      },
+      {
+        "comparison": "trivy vs llm",
+        "n_resources": 301,
+        "pct_agreement": 0.8372,
+        "cohen_kappa": 0.6819,
+        "fleiss_kappa": null
+      },
+      {
+        "comparison": "checkov vs trivy vs llm",
+        "n_resources": 301,
+        "pct_agreement": 0.7608,
+        "cohen_kappa": null,
+        "fleiss_kappa": 0.68
+      }
+    ],
+    "category": [
+      {
+        "category": "open_network",
+        "n_flagged_checkov": 62,
+        "n_flagged_trivy": 64,
+        "n_flagged_llm": 69,
+        "fleiss_kappa": 0.5225,
+        "cohen_checkov_trivy": 0.4379,
+        "cohen_checkov_llm": 0.4248,
+        "cohen_trivy_llm": 0.7009
+      },
+      {
+        "category": "unencrypted",
+        "n_flagged_checkov": 113,
+        "n_flagged_trivy": 86,
+        "n_flagged_llm": 113,
+        "fleiss_kappa": 0.7698,
+        "cohen_checkov_trivy": 0.7694,
+        "cohen_checkov_llm": 0.8016,
+        "cohen_trivy_llm": 0.7396
+      },
+      {
+        "category": "public_storage",
+        "n_flagged_checkov": 21,
+        "n_flagged_trivy": 12,
+        "n_flagged_llm": 9,
+        "fleiss_kappa": 0.5755,
+        "cohen_checkov_trivy": 0.7127,
+        "cohen_checkov_llm": 0.5129,
+        "cohen_trivy_llm": 0.4577
+      },
+      {
+        "category": "broad_iam",
+        "n_flagged_checkov": 17,
+        "n_flagged_trivy": 7,
+        "n_flagged_llm": 14,
+        "fleiss_kappa": 0.6703,
+        "cohen_checkov_trivy": 0.483,
+        "cohen_checkov_llm": 0.83,
+        "cohen_trivy_llm": 0.656
+      },
+      {
+        "category": "missing_logging",
+        "n_flagged_checkov": 71,
+        "n_flagged_trivy": 46,
+        "n_flagged_llm": 79,
+        "fleiss_kappa": 0.7002,
+        "cohen_checkov_trivy": 0.6957,
+        "cohen_checkov_llm": 0.8226,
+        "cohen_trivy_llm": 0.5736
+      },
+      {
+        "category": "hardcoded_secret",
+        "n_flagged_checkov": 2,
+        "n_flagged_trivy": 1,
+        "n_flagged_llm": 21,
+        "fleiss_kappa": 0.1439,
+        "cohen_checkov_trivy": 0.6652,
+        "cohen_checkov_llm": 0.1638,
+        "cohen_trivy_llm": 0.0851
+      }
+    ],
+    "jaccard": [
+      {
+        "comparison": "checkov vs trivy",
+        "n_a": 286,
+        "n_b": 216,
+        "n_both": 182,
+        "jaccard": 0.5687
+      },
+      {
+        "comparison": "checkov vs llm",
+        "n_a": 286,
+        "n_b": 305,
+        "n_both": 223,
+        "jaccard": 0.606
+      },
+      {
+        "comparison": "trivy vs llm",
+        "n_a": 216,
+        "n_b": 305,
+        "n_both": 187,
+        "jaccard": 0.5599
+      },
+      {
+        "comparison": "checkov vs trivy vs llm",
+        "n_a": null,
+        "n_b": null,
+        "n_both": 159,
+        "jaccard": 0.4251
+      }
+    ]
+  },
+  "rq2": [
+    {
+      "reviewer": "checkov",
+      "resource_type": "aws_elasticsearch_domain",
+      "judgment_difference": 0,
+      "coverage_gap": 4
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "aws_iam_user_policy",
+      "judgment_difference": 0,
+      "coverage_gap": 4
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "aws_s3_bucket_object",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "aws_security_group",
+      "judgment_difference": 5,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_app_service",
+      "judgment_difference": 1,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_container_registry",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_managed_disk",
+      "judgment_difference": 1,
+      "coverage_gap": 4
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_mssql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 7
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_storage_account",
+      "judgment_difference": 0,
+      "coverage_gap": 6
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "azurerm_subnet",
+      "judgment_difference": 0,
+      "coverage_gap": 3
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "google_container_cluster",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "checkov",
+      "resource_type": "google_storage_bucket",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_ami",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_db_instance",
+      "judgment_difference": 0,
+      "coverage_gap": 3
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_ebs_snapshot",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_elasticache_cluster",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_elasticsearch_domain_policy",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_instance",
+      "judgment_difference": 1,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_rds_cluster",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_redshift_cluster",
+      "judgment_difference": 0,
+      "coverage_gap": 4
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "aws_security_group",
+      "judgment_difference": 2,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_application_gateway",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_container_registry",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_key_vault",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_linux_virtual_machine",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_mssql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 7
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_mysql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_network_security_rule",
+      "judgment_difference": 4,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_postgresql_configuration",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_postgresql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_recovery_services_vault",
+      "judgment_difference": 0,
+      "coverage_gap": 3
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_sql_firewall_rule",
+      "judgment_difference": 2,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "azurerm_sql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "google_container_cluster",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "google_container_node_pool",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "llm",
+      "resource_type": "google_sql_database_instance",
+      "judgment_difference": 9,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "trivy",
+      "resource_type": "azurerm_postgresql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 1
+    },
+    {
+      "reviewer": "trivy",
+      "resource_type": "azurerm_sql_server",
+      "judgment_difference": 0,
+      "coverage_gap": 2
+    },
+    {
+      "reviewer": "trivy",
+      "resource_type": "azurerm_storage_account",
+      "judgment_difference": 2,
+      "coverage_gap": 0
+    },
+    {
+      "reviewer": "trivy",
+      "resource_type": "google_sql_database_instance",
+      "judgment_difference": 1,
+      "coverage_gap": 0
+    }
+  ],
+  "rq3": [
+    {
+      "reviewer": "checkov",
+      "comparison": "original_vs_mutated",
+      "n_a": 286,
+      "n_b": 286,
+      "n_both": 286,
+      "jaccard": 1.0
+    },
+    {
+      "reviewer": "trivy",
+      "comparison": "original_vs_mutated",
+      "n_a": 216,
+      "n_b": 216,
+      "n_both": 216,
+      "jaccard": 1.0
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "majority_original_vs_mutated",
+      "n_a": 305,
+      "n_b": 317,
+      "n_both": 303,
+      "jaccard": 0.9498
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run1_original_vs_mutated",
+      "n_a": 308,
+      "n_b": 314,
+      "n_both": 305,
+      "jaccard": 0.9621
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run2_original_vs_mutated",
+      "n_a": 305,
+      "n_b": 314,
+      "n_both": 297,
+      "jaccard": 0.9224
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run3_original_vs_mutated",
+      "n_a": 303,
+      "n_b": 313,
+      "n_both": 297,
+      "jaccard": 0.931
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run1_vs_run2",
+      "n_a": 308,
+      "n_b": 305,
+      "n_both": 301,
+      "jaccard": 0.9647
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run1_vs_run3",
+      "n_a": 308,
+      "n_b": 303,
+      "n_both": 295,
+      "jaccard": 0.9335
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "run2_vs_run3",
+      "n_a": 305,
+      "n_b": 303,
+      "n_both": 293,
+      "jaccard": 0.9302
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "mean_original_vs_mutated_per_run",
+      "n_a": null,
+      "n_b": null,
+      "n_both": null,
+      "jaccard": 0.9385
+    },
+    {
+      "reviewer": "llm",
+      "comparison": "mean_pairwise_original_runs",
+      "n_a": null,
+      "n_b": null,
+      "n_both": null,
+      "jaccard": 0.9428
+    }
+  ],
+  "rq4": {
+    "files_evaluated": 50,
+    "files_skipped_target_not_core": 30,
+    "by_reviewer": [
+      {
+        "reviewer": "checkov",
+        "n_positive": 25,
+        "detected": 20,
+        "detection_rate": 0.8,
+        "detection_ci_low": 0.6087,
+        "detection_ci_high": 0.9114,
+        "n_negative": 25,
+        "negatives_with_same_category": 16,
+        "negatives_with_same_category_rate": 0.64,
+        "negatives_with_same_category_ci_low": 0.4452,
+        "negatives_with_same_category_ci_high": 0.7975,
+        "n_pairs": 25,
+        "discriminated": 9,
+        "discrimination_rate": 0.36,
+        "discrimination_ci_low": 0.2025,
+        "discrimination_ci_high": 0.5548,
+        "strict_discriminated": 4,
+        "strict_discrimination_rate": 0.16,
+        "strict_discrimination_ci_low": 0.064,
+        "strict_discrimination_ci_high": 0.3465
+      },
+      {
+        "reviewer": "trivy",
+        "n_positive": 25,
+        "detected": 11,
+        "detection_rate": 0.44,
+        "detection_ci_low": 0.2667,
+        "detection_ci_high": 0.6293,
+        "n_negative": 25,
+        "negatives_with_same_category": 6,
+        "negatives_with_same_category_rate": 0.24,
+        "negatives_with_same_category_ci_low": 0.115,
+        "negatives_with_same_category_ci_high": 0.4343,
+        "n_pairs": 25,
+        "discriminated": 7,
+        "discrimination_rate": 0.28,
+        "discrimination_ci_low": 0.1428,
+        "discrimination_ci_high": 0.4758,
+        "strict_discriminated": 5,
+        "strict_discrimination_rate": 0.2,
+        "strict_discrimination_ci_low": 0.0886,
+        "strict_discrimination_ci_high": 0.3913
+      },
+      {
+        "reviewer": "llm",
+        "n_positive": 25,
+        "detected": 22,
+        "detection_rate": 0.88,
+        "detection_ci_low": 0.7004,
+        "detection_ci_high": 0.9583,
+        "n_negative": 25,
+        "negatives_with_same_category": 10,
+        "negatives_with_same_category_rate": 0.4,
+        "negatives_with_same_category_ci_low": 0.234,
+        "negatives_with_same_category_ci_high": 0.5926,
+        "n_pairs": 25,
+        "discriminated": 16,
+        "discrimination_rate": 0.64,
+        "discrimination_ci_low": 0.4452,
+        "discrimination_ci_high": 0.7975,
+        "strict_discriminated": 12,
+        "strict_discrimination_rate": 0.48,
+        "strict_discrimination_ci_low": 0.3003,
+        "strict_discrimination_ci_high": 0.665
+      },
+      {
+        "reviewer": "any_reviewer",
+        "n_positive": 25,
+        "detected": 22,
+        "detection_rate": 0.88,
+        "detection_ci_low": 0.7004,
+        "detection_ci_high": 0.9583,
+        "n_negative": 25,
+        "negatives_with_same_category": 18,
+        "negatives_with_same_category_rate": 0.72,
+        "negatives_with_same_category_ci_low": 0.5242,
+        "negatives_with_same_category_ci_high": 0.8572,
+        "n_pairs": 25
+      }
+    ],
+    "mcnemar_positives": [
+      {
+        "a": "checkov",
+        "b": "trivy",
+        "a_only": 9,
+        "b_only": 0,
+        "both": 11,
+        "p_value": 0.00391,
+        "p_value_holm": 0.00781
+      },
+      {
+        "a": "checkov",
+        "b": "llm",
+        "a_only": 0,
+        "b_only": 2,
+        "both": 20,
+        "p_value": 0.5,
+        "p_value_holm": 0.5
+      },
+      {
+        "a": "trivy",
+        "b": "llm",
+        "a_only": 0,
+        "b_only": 11,
+        "both": 11,
+        "p_value": 0.00098,
+        "p_value_holm": 0.00293
+      }
+    ],
+    "mcnemar_discrimination": [
+      {
+        "a": "checkov",
+        "b": "trivy",
+        "a_only": 3,
+        "b_only": 1,
+        "both": 6,
+        "p_value": 0.625,
+        "p_value_holm": 0.625
+      },
+      {
+        "a": "checkov",
+        "b": "llm",
+        "a_only": 1,
+        "b_only": 8,
+        "both": 8,
+        "p_value": 0.03906,
+        "p_value_holm": 0.07812
+      },
+      {
+        "a": "trivy",
+        "b": "llm",
+        "a_only": 1,
+        "b_only": 10,
+        "both": 6,
+        "p_value": 0.01172,
+        "p_value_holm": 0.03516
+      }
+    ]
+  },
+  "cost": [
+    {
+      "reviewer": "checkov",
+      "median_seconds_per_file": 0.938,
+      "total_seconds": 86.9,
+      "cost_usd_per_file": 0.0
+    },
+    {
+      "reviewer": "trivy",
+      "median_seconds_per_file": 0.259,
+      "total_seconds": 24.8,
+      "cost_usd_per_file": 0.0
+    },
+    {
+      "reviewer": "llm (per run)",
+      "median_seconds_per_file": 7.293,
+      "total_seconds": 3626.4,
+      "cost_usd_per_file": 0.0208
+    }
+  ]
+}

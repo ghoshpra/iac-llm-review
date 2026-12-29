@@ -1,0 +1,553 @@
+reviewer,file_id,resource_address,category,rule_id_or_explanation,rule_name,code,is_true_issue,category_correct,notes
+checkov,terragoat/terraform/azure/app_service.tf,azurerm_app_service.app-service2,missing_logging,CKV_AZURE_63; CKV_AZURE_66,CKV_AZURE_63: Ensure that App service enables HTTP logging; CKV_AZURE_66: Ensure that App service enables failed request tracing,"resource azurerm_app_service ""app-service2"" {
+  app_service_plan_id = azurerm_app_service_plan.example.id
+  location            = var.location
+  name                = ""terragoat-app-service-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name = azurerm_resource_group.example.name
+  https_only          = true
+
+  auth_settings {
+    enabled = false
+  }
+  tags = {
+    git_commit           = ""5c6b5d60a8aa63a5d37e60f15185d13a967f0542""
+    git_file             = ""terraform/azure/app_service.tf""
+    git_last_modified_at = ""2021-05-02 10:06:10""
+    git_last_modified_by = ""nimrodkor@users.noreply.github.com""
+    git_modifiers        = ""Adin.Ermie/nimrodkor""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""ec8295ab-af68-4cff-b0f1-b0cf5eaf1b75""
+  }
+}
+
+resource azurerm_app_service_plan ""example"" {
+  name                = ""terragoat-app-service-plan-${var.environment}""
+  location            = azurerm_resource_group.example.location
+  resource_group_name = azurerm_resource_group.example.name
+
+  sku {
+    tier = ""Dynamic""
+    size = ""S1""
+  }
+  tags = {
+    git_commit           = ""898d5beaec7ffdef6df0d7abecff407362e2a74e""
+    git_file             = ""terraform/azure/app_service.tf""
+    git_last_modified_at = ""2020-06-17 12:59:55""
+    git_last_modified_by = ""nimrodkor@gmail.com""
+    git_modifiers        = ""nimrodkor""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""6611bf45-fd5b-467e-b119-d533cd7539b8""
+  }
+}",,,
+checkov,kics/assets/queries/terraform/aws/ec2_instance_has_public_ip/test/positive1.tf,aws_instance.web2,missing_logging,CKV_AWS_126,CKV_AWS_126: Ensure that detailed monitoring is enabled for EC2 instances,"resource ""aws_instance"" ""web2"" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = ""t3.micro""
+
+  tags = {
+    Name = ""HelloWorld""
+  }
+}",,,
+checkov,kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/positive1.tf,aws_rds_cluster_instance.my_cluster_instance,missing_logging,CKV_AWS_118,CKV_AWS_118: Ensure that enhanced monitoring is enabled for Amazon RDS instances,"resource ""aws_rds_cluster_instance"" ""my_cluster_instance"" {
+  identifier                    = ""my-cluster-instance""
+  cluster_identifier            = aws_rds_cluster.my_cluster.id
+  engine                        = ""aurora-mysql""
+  instance_class                = ""db.r5.large""
+  publicly_accessible           = false
+  availability_zone             = ""us-west-2a""  # Replace with your desired availability zone
+}
+
+resource ""aws_rds_cluster"" ""my_cluster"" {
+  cluster_identifier            = ""my-cluster""
+  engine                       = ""aurora-mysql""
+  engine_version               = ""5.7.mysql_aurora.2.08.0""
+  master_username              = ""admin""
+  master_password              = ""password""
+  backup_retention_period      = 7
+  preferred_backup_window      = ""02:00-03:00""
+  deletion_protection          = false
+  skip_final_snapshot          = true
+  apply_immediately            = true
+  storage_encrypted            = false
+}",,,
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server_security_alert_policy.alertpolicy4,broad_iam,CKV_AZURE_27,CKV_AZURE_27: Ensure that 'Email service and co-administrators' is 'Enabled' for MSSQL servers,"resource ""azurerm_mssql_server_security_alert_policy"" ""alertpolicy4"" {
+  resource_group_name        = azurerm_resource_group.example.name
+  server_name                = azurerm_mssql_server.mssql4.name
+  state                      = ""Enabled""
+  storage_endpoint           = azurerm_storage_account.security_storage_account.primary_blob_endpoint
+  storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+  disabled_alerts = [
+    ""Sql_Injection"",
+    ""Data_Exfiltration""
+  ]
+  retention_days  = 20
+  email_addresses = [""securityengineer@bridgecrew.io""]
+}
+
+resource ""azurerm_storage_account"" ""security_storage_account"" {
+  name                      = ""securitystorageaccount-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name       = azurerm_resource_group.example.name
+  location                  = azurerm_resource_group.example.location
+  account_tier              = ""Standard""
+  account_replication_type  = ""LRS""
+  enable_https_traffic_only = true
+  tags = {
+    git_commit           = ""a1d1c1ce31a1bde6dafa188846d90eca82abe5fd""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 05:32:41""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""4b504d4d-608c-45fe-ae56-807bde6d969f""
+  }
+}
+
+resource ""azurerm_mssql_server"" ""mssql4"" {
+  name                         = ""mssql4-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""missadministrator""
+  administrator_login_password = ""AdminPassword123!""
+  tags = {
+    git_commit           = ""c6f8caa51942284d02465518822685897ad90141""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 18:41:19""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""c3b85724-4f7e-4c63-a17d-3d04239beae8""
+  }
+}",,,
+checkov,kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_iam_CreateLoginProfile/test/negative1.tf,aws_iam_user_policy.inline_policy_run_instances2,broad_iam,CKV_AWS_355; CKV_AWS_40,"CKV_AWS_355: Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions; CKV_AWS_40: Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)","resource ""aws_iam_user_policy"" ""inline_policy_run_instances2"" {
+  name = ""inline_policy_run_instances""
+  user = aws_iam_user.cosmic2.name
+
+  policy = jsonencode({
+    Version = ""2012-10-17""
+    Statement = [
+      {
+        Action = [
+          ""ec2:Describe*"",
+        ]
+        Effect   = ""Allow""
+        Resource = ""*""
+      },
+    ]
+  })
+}
+
+resource ""aws_iam_user"" ""cosmic2"" {
+  name = ""cosmic2""
+}",,,
+checkov,kics/assets/queries/terraform/aws/http_port_open/test/positive1.tf,aws_security_group.positive1-6,open_network,CKV2_AWS_5; CKV_AWS_260,CKV2_AWS_5: Ensure that Security Groups are attached to another resource; CKV_AWS_260: Ensure no security groups allow ingress from 0.0.0.0:0 to port 80,"resource ""aws_security_group"" ""positive1-6"" {
+  name        = ""allow_tls""
+  description = ""HTTP port open""
+
+  ingress {
+    description = ""HTTP port open""
+    from_port   = 80
+    to_port     = 80
+    protocol    = ""tcp""
+    cidr_blocks = [""0.0.0.0/0""]
+    ipv6_cidr_blocks = [""fd00::/8""]
+  }
+}",,,
+checkov,kics/assets/queries/terraform/aws/http_port_open/test/negative1.tf,aws_security_group.negative1-5,open_network,CKV2_AWS_5,CKV2_AWS_5: Ensure that Security Groups are attached to another resource,"resource ""aws_security_group"" ""negative1-5"" {
+  name        = ""allow_tls""
+  description = ""sample""
+
+  ingress {
+    description = ""sample""
+    from_port   = 80
+    to_port     = 80
+    protocol    = ""tcp""
+    cidr_blocks = [""192.120.0.0/16""]
+    ipv6_cidr_blocks = [""fd00::/8""]
+  }
+}",,,
+checkov,kics/assets/queries/terraform/aws/ec2_instance_monitoring_disabled/test/negative1.tf,aws_instance.monitoring_negative1,broad_iam,CKV2_AWS_41,CKV2_AWS_41: Ensure an IAM role is attached to EC2 instance,"resource ""aws_instance"" ""monitoring_negative1"" {
+  ami           = data.aws_ami.ubuntu.id
+  monitoring    = true
+  instance_type = ""t3.micro""
+
+  tags = {
+    Name = ""HelloWorld""
+  }
+}
+
+data ""aws_ami"" ""ubuntu"" {
+  most_recent = true
+
+  filter {
+    name   = ""name""
+    values = [""ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*""]
+  }
+
+  filter {
+    name   = ""virtualization-type""
+    values = [""hvm""]
+  }
+
+  owners = [""099720109477""] # Canonical
+}",,,
+checkov,kics/assets/queries/terraform/aws/ec2_instance_has_public_ip/test/positive1.tf,aws_instance.web2,broad_iam,CKV2_AWS_41,CKV2_AWS_41: Ensure an IAM role is attached to EC2 instance,"resource ""aws_instance"" ""web2"" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = ""t3.micro""
+
+  tags = {
+    Name = ""HelloWorld""
+  }
+}",,,
+checkov,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql3,unencrypted,CKV_AZURE_52,CKV_AZURE_52: Ensure MSSQL is using the latest version of TLS encryption,"resource ""azurerm_mssql_server"" ""mssql3"" {
+  name                         = ""mssql3-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""missadministrator""
+  administrator_login_password = ""AdminPassword123!""
+  tags = {
+    git_commit           = ""c6f8caa51942284d02465518822685897ad90141""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 18:41:19""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""e71d3fb5-addc-481d-ada6-b7432a768de3""
+  }
+}",,,
+trivy,terragoat/terraform/azure/sql.tf,azurerm_sql_server.example,unencrypted,AZU-0026,AZU-0026: Databases should have the minimum TLS set for connections,"resource ""azurerm_sql_server"" ""example"" {
+  name                         = ""terragoat-sqlserver-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""ariel""
+  administrator_login_password = ""Aa12345678""
+  tags = merge({
+    environment = var.environment
+    terragoat   = ""true""
+    }, {
+    git_commit           = ""81738b80d571fa3034633690d13ffb460e1e7dea""
+    git_file             = ""terraform/azure/sql.tf""
+    git_last_modified_at = ""2020-06-19 21:14:50""
+    git_last_modified_by = ""Adin.Ermie@outlook.com""
+    git_modifiers        = ""Adin.Ermie/nimrodkor""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""e5ec3432-e61f-4244-b59e-9ecc24ddd4cb""
+  })
+}",,,
+trivy,kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/negative.tf,google_sql_database_instance.negative_1,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""negative_1"" {
+  name             = ""main-instance""
+  database_version = ""MYSQL_8_0""      # Is not a SQLSERVER instance
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+  }
+}",,,
+trivy,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server_security_alert_policy.alertpolicy1,missing_logging,AZU-0023,AZU-0023: Security threat alerts go to subscription owners and co-administrators,"resource ""azurerm_mssql_server_security_alert_policy"" ""alertpolicy1"" {
+  resource_group_name        = azurerm_resource_group.example.name
+  server_name                = azurerm_mssql_server.mssql1.name
+  state                      = ""Enabled""
+  storage_endpoint           = azurerm_storage_account.security_storage_account.primary_blob_endpoint
+  storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+  disabled_alerts = [
+    ""Sql_Injection"",
+    ""Data_Exfiltration""
+  ]
+  retention_days  = 20
+  email_addresses = [""securityengineer@bridgecrew.io""]
+}
+
+resource ""azurerm_storage_account"" ""security_storage_account"" {
+  name                      = ""securitystorageaccount-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name       = azurerm_resource_group.example.name
+  location                  = azurerm_resource_group.example.location
+  account_tier              = ""Standard""
+  account_replication_type  = ""LRS""
+  enable_https_traffic_only = true
+  tags = {
+    git_commit           = ""a1d1c1ce31a1bde6dafa188846d90eca82abe5fd""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 05:32:41""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""4b504d4d-608c-45fe-ae56-807bde6d969f""
+  }
+}
+
+resource ""azurerm_mssql_server"" ""mssql1"" {
+  name                         = ""terragoat-mssql1-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""missadministrator""
+  administrator_login_password = ""AdminPassword123!""
+  tags = {
+    git_commit           = ""c6f8caa51942284d02465518822685897ad90141""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 18:41:19""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""54f6cb23-b30a-4f1d-8064-6f777b9b75db""
+  }
+}",,,
+trivy,kics/assets/queries/terraform/aws/neptune_database_cluster_encryption_disabled/test/negative.tf,aws_neptune_cluster.negative1,open_network,AWS-0075,AWS-0075: Neptune logs export should be enabled,"resource ""aws_neptune_cluster"" ""negative1"" {
+  cluster_identifier                  = ""neptune-cluster-demo""
+  engine                              = ""neptune""
+  backup_retention_period             = 5
+  preferred_backup_window             = ""07:00-09:00""
+  skip_final_snapshot                 = true
+  iam_database_authentication_enabled = true
+  apply_immediately                   = true
+  storage_encrypted                   = true
+}",,,
+trivy,kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/positive1.tf,aws_iam_group.cosmic,broad_iam,AWS-0123,AWS-0123: IAM groups should have MFA enforcement activated.,"resource ""aws_iam_group"" ""cosmic"" {
+  name = ""cosmic""
+}",,,
+trivy,terragoat/terraform/gcp/big_data.tf,google_sql_database_instance.master_instance,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""master_instance"" {
+  name             = ""terragoat-${var.environment}-master""
+  database_version = ""POSTGRES_11""
+  region           = var.region
+
+  settings {
+    tier = ""db-f1-micro""
+    ip_configuration {
+      ipv4_enabled = true
+      authorized_networks {
+        name  = ""WWW""
+        value = ""0.0.0.0/0""
+      }
+    }
+    backup_configuration {
+      enabled = false
+    }
+  }
+}",,,
+trivy,kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/negative.tf,google_sql_database_instance.negative_2,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""negative_2"" {
+  name             = ""mysql-instance-with-flag""
+  database_version = ""SQLSERVER_2019_STANDARD""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    database_flags {
+      name = ""sample_flag1""
+      value = ""off""
+      }
+
+    database_flags {                                  # Has flag set to ""on""
+      name = ""3625""
+      value = ""on""
+      }
+
+    database_flags {
+      name = ""sample_flag2""
+      value = ""off""
+      }
+  }
+}",,,
+trivy,kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/negative.tf,google_sql_database_instance.negative_3,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""negative_3"" { # Single object support test
+  name             = ""mysql-instance-with-flag""
+  database_version = ""SQLSERVER_2019_STANDARD""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    database_flags {
+      name = ""3625""
+      value = ""on""
+      }   # Has flag set to ""on""
+  }
+}",,,
+trivy,kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/negative.tf,google_sql_database_instance.negative_3,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""negative_3"" {
+  name             = ""postgres-instance-without-flag""
+  database_version = ""POSTGRES_16""
+  region           = ""us-central1""
+
+  settings {}  # Defaults to ""ERROR""
+}",,,
+trivy,kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/negative.tf,google_sql_database_instance.negative_6,public_storage,GCP-0017,GCP-0017: Ensure that Cloud SQL Database Instances are not publicly exposed,"resource ""google_sql_database_instance"" ""negative_6"" { # Single object support test 1
+  name             = ""mysql-instance-with-flag""
+  database_version = ""POSTGRES_15""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    database_flags {
+      name = ""log_min_error_statement""
+      value = ""LOG""
+      } # Has flag set to ""LOG""
+  }
+}",,,
+llm,kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/positive1.tf,aws_rds_cluster.my_cluster,hardcoded_secret,"The database master password is the trivially guessable literal ""password"", written in the code for the ""admin"" user. Anyone with access to the repository or Terraform state can read it, and it is easy to brute-force. Rotate it if it has already been used.",,"resource ""aws_rds_cluster"" ""my_cluster"" {
+  cluster_identifier            = ""my-cluster""
+  engine                       = ""aurora-mysql""
+  engine_version               = ""5.7.mysql_aurora.2.08.0""
+  master_username              = ""admin""
+  master_password              = ""password""
+  backup_retention_period      = 7
+  preferred_backup_window      = ""02:00-03:00""
+  deletion_protection          = false
+  skip_final_snapshot          = true
+  apply_immediately            = true
+  storage_encrypted            = false
+}",,,
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql2,hardcoded_secret,The SQL administrator password is written in plaintext in the code.,,"resource ""azurerm_mssql_server"" ""mssql2"" {
+  name                         = ""mssql2-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""missadministrator""
+  administrator_login_password = ""AdminPassword123!""
+  tags = {
+    git_commit           = ""c6f8caa51942284d02465518822685897ad90141""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 18:41:19""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""096d2cf2-6d47-41b2-9418-cdedea85e184""
+  }
+}",,,
+llm,kics/assets/queries/terraform/azure/recovery_services_vaut_without_soft_delete/test/negative.tf,azurerm_recovery_services_vault.negative1,unencrypted,"The vault has no `encryption` block, so its backup data is encrypted only with Microsoft-managed keys. You cannot control rotation or revoke access to the key protecting these backups.",,"resource ""azurerm_recovery_services_vault"" ""negative1"" {
+  name                = ""negative1-recovery-vault""
+  location            = azurerm_resource_group.negative1.location
+  resource_group_name = azurerm_resource_group.negative1.name
+  sku                 = ""Standard""
+
+  # ""soft_delete_enabled"" missing - defaults to true
+}",,,
+llm,terragoat/terraform/azure/sql.tf,azurerm_postgresql_server.example,open_network,"Public network access is not disabled and defaults to enabled, exposing the database endpoint to the internet.",,"resource ""azurerm_postgresql_server"" ""example"" {
+  name                         = ""terragoat-postgresql-${var.environment}${random_integer.rnd_int.result}""
+  location                     = azurerm_resource_group.example.location
+  resource_group_name          = azurerm_resource_group.example.name
+  sku_name                     = ""B_Gen5_2""
+  storage_mb                   = 5120
+  backup_retention_days        = 7
+  geo_redundant_backup_enabled = false
+  auto_grow_enabled            = true
+  administrator_login          = ""terragoat""
+  administrator_login_password = ""Aa12345678""
+  version                      = ""9.5""
+  ssl_enforcement_enabled      = false
+  tags = {
+    git_commit           = ""81738b80d571fa3034633690d13ffb460e1e7dea""
+    git_file             = ""terraform/azure/sql.tf""
+    git_last_modified_at = ""2020-06-19 21:14:50""
+    git_last_modified_by = ""Adin.Ermie@outlook.com""
+    git_modifiers        = ""Adin.Ermie/nimrodkor""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""9eae126d-9404-4511-9c32-2243457df459""
+  }
+}",,,
+llm,terragoat/terraform/azure/key_vault.tf,azurerm_key_vault.example,missing_logging,"The Key Vault has no diagnostic setting, so access to keys and secrets is not audited.",,"resource ""azurerm_key_vault"" ""example"" {
+  name                = ""terragoat-key-${var.environment}${random_integer.rnd_int.result}""
+  location            = azurerm_resource_group.example.location
+  resource_group_name = azurerm_resource_group.example.name
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  sku_name            = ""premium""
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = data.azurerm_client_config.current.object_id
+    key_permissions = [
+      ""create"",
+      ""get"",
+    ]
+    secret_permissions = [
+      ""set"",
+    ]
+  }
+  tags = merge({
+    environment = var.environment
+    terragoat   = true
+    }, {
+    git_commit           = ""81738b80d571fa3034633690d13ffb460e1e7dea""
+    git_file             = ""terraform/azure/key_vault.tf""
+    git_last_modified_at = ""2020-06-19 21:14:50""
+    git_last_modified_by = ""Adin.Ermie@outlook.com""
+    git_modifiers        = ""Adin.Ermie/nimrodkor""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""79afeacc-248a-4015-a4fa-76a6a57f06e2""
+  })
+}",,,
+llm,kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/negative.tf,google_sql_database_instance.negative_7,open_network,"With no ip_configuration, the database receives a public IPv4 address by default. This adds unnecessary internet exposure.",,"resource ""google_sql_database_instance"" ""negative_7"" { # Single object support test 1
+  name             = ""mysql-instance-with-flag""
+  database_version = ""POSTGRES_15""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    database_flags {
+      name = ""log_min_error_statement""
+      value = ""FATAL""
+      } # Has flag set to ""FATAL""
+  }
+}",,,
+llm,kics/assets/queries/terraform/azure/sql_server_ingress_from_any_ip/test/negative1.tf,azurerm_sql_firewall_rule.negative1-2,open_network,The range 10.0.17.62 to 255.255.255.255 extends far beyond the private 10.0.0.0/8 block and covers most of the public IPv4 space. This lets a very large number of internet hosts reach the SQL server.,,"resource ""azurerm_sql_firewall_rule"" ""negative1-2"" {
+  name                = ""FirewallRule1""
+  resource_group_name = azurerm_resource_group.example.name
+  server_name         = azurerm_sql_server.example.name
+  start_ip_address    = ""10.0.17.62""
+  end_ip_address      = ""255.255.255.255""
+}",,,
+llm,kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/positive.tf,google_sql_database_instance.positive_3,open_network,"With no ip_configuration, Cloud SQL assigns a public IPv4 address by default, which unnecessarily exposes the database endpoint to the internet.",,"resource ""google_sql_database_instance"" ""positive_3"" {    # Single object support test 2
+  name             = ""postgres-instance-with-flag""
+  database_version = ""POSTGRES_13""
+  region           = ""us-central1""
+
+  settings {
+    database_flags {
+     name = ""log_min_error_statement""
+     value = ""DEBUG4""   # Flag is set to ""DEBUG4""
+    }
+  }
+}",,,
+llm,terragoat/terraform/azure/mssql.tf,azurerm_mssql_server.mssql6,hardcoded_secret,The SQL administrator password is written in plaintext in the code.,,"resource ""azurerm_mssql_server"" ""mssql6"" {
+  name                         = ""mssql6-${var.environment}${random_integer.rnd_int.result}""
+  resource_group_name          = azurerm_resource_group.example.name
+  location                     = azurerm_resource_group.example.location
+  version                      = ""12.0""
+  administrator_login          = ""missadministrator""
+  administrator_login_password = ""AdminPassword123!""
+  tags = {
+    git_commit           = ""c6f8caa51942284d02465518822685897ad90141""
+    git_file             = ""terraform/azure/mssql.tf""
+    git_last_modified_at = ""2022-01-20 18:41:19""
+    git_last_modified_by = ""28880387+tsmithv11@users.noreply.github.com""
+    git_modifiers        = ""28880387+tsmithv11""
+    git_org              = ""bridgecrewio""
+    git_repo             = ""terragoat""
+    yor_trace            = ""042d15fb-edfa-484b-b65e-3d70c50cdee7""
+  }
+}",,,
+llm,kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/negative.tf,google_sql_database_instance.negative_3,open_network,"ipv4_enabled is not set to false, so this SQL Server instance gets a public IP by default. This adds unnecessary internet-facing exposure for a database.",,"resource ""google_sql_database_instance"" ""negative_3"" { # Single object support test
+  name             = ""mysql-instance-with-flag""
+  database_version = ""SQLSERVER_2019_STANDARD""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    database_flags {
+      name = ""3625""
+      value = ""on""
+      }   # Has flag set to ""on""
+  }
+}",,,

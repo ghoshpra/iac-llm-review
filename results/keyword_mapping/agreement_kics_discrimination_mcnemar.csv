@@ -1,0 +1,4 @@
+a,b,a_only,b_only,both,p_value,p_value_holm
+checkov,trivy,5,0,5,0.0625,0.125
+checkov,llm,5,9,5,0.42395,0.42395
+trivy,llm,2,11,3,0.02246,0.06738

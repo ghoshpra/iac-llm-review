@@ -1,0 +1,41 @@
+kics_query,category,suggested_category,kics_category,n_files
+AMI Not Encrypted,unencrypted,unencrypted,Encryption,2
+AWS EIP not attached to any instance,other,other,Resource Management,2
+Admin User Enabled For Container Registry,broad_iam,broad_iam,Access Control,2
+Aurora With Disabled at Rest Encryption,unencrypted,unencrypted,Encryption,2
+Auto Scaling Group With No Associated ELB,other,other,Availability,2
+Azure Active Directory Authentication,other,other,Access Control,2
+Batch Job Definition With Privileged Container Properties,broad_iam,broad_iam,Insecure Configurations,2
+Beta - Activity Log Alert For Create Policy Assignment Not Configured,missing_logging,missing_logging,Observability,2
+Beta - Activity Log Alert For Delete Security Solution Not Configured,missing_logging,missing_logging,Observability,2
+Beta - Disk Encryption On Managed Disk Disabled,unencrypted,unencrypted,Encryption,2
+Beta - Recovery Services Vault Without Soft Delete,other,other,Backup,2
+Beta - SQL DB Instance With Exposed Trace Logs,missing_logging,missing_logging,Insecure Defaults,2
+Beta - SQL DB Instance With Unrecommended Error Logging Threshold,missing_logging,missing_logging,Observability,2
+Beta - Storage Account Without CMK,unencrypted,unencrypted,Encryption,2
+CloudTrail Log Files S3 Bucket is Publicly Accessible,missing_logging,missing_logging,Observability,2
+DB Security Group Open To Large Scope,open_network,open_network,Networking and Firewall,2
+Default Azure Storage Account Network Access Is Too Permissive,other,other,Insecure Defaults,2
+DynamoDB Table Point In Time Recovery Disabled,other,other,Best Practices,2
+EC2 Instance Has Public IP,open_network,open_network,Networking and Firewall,2
+EC2 Instance Monitoring Disabled,missing_logging,missing_logging,Observability,2
+EC2 Not EBS Optimized,other,other,Best Practices,2
+ECS Cluster with Container Insights Disabled,other,other,Observability,2
+EKS Cluster Has Public Access,public_storage,public_storage,Insecure Configurations,2
+Elasticsearch Log Disabled,missing_logging,missing_logging,Observability,2
+Google Project IAM Member Service Account has Token Creator or Account User Role,broad_iam,broad_iam,Access Control,2
+Group With Privilege Escalation By Actions 'iam:AddUserToGroup',broad_iam,broad_iam,Access Control,2
+Group With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',broad_iam,broad_iam,Access Control,2
+HTTP Port Open To Internet,open_network,open_network,Networking and Firewall,2
+Neptune Database Cluster Encryption Disabled,unencrypted,unencrypted,Encryption,2
+RDP Is Exposed To The Internet,open_network,open_network,Networking and Firewall,2
+RDS With Backup Disabled,other,other,Backup,2
+Redis Not Compliant,unencrypted,unencrypted,Encryption,2
+Redshift Cluster Without VPC,other,other,Insecure Configurations,2
+Redshift Using Default Port,open_network,open_network,Networking and Firewall,2
+Role With Privilege Escalation By Actions 'iam:CreateLoginProfile',broad_iam,broad_iam,Access Control,2
+Role With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',broad_iam,broad_iam,Access Control,2
+S3 Bucket with Unsecured CORS Rule,other,other,Insecure Configurations,2
+SQLServer Ingress From Any IP,open_network,open_network,Networking and Firewall,2
+Secure Ciphers Disabled,unencrypted,unencrypted,Encryption,2
+Security Group Without Description,open_network,open_network,Best Practices,2

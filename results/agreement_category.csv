@@ -1,0 +1,7 @@
+category,n_flagged_checkov,n_flagged_trivy,n_flagged_llm,fleiss_kappa,cohen_checkov_trivy,cohen_checkov_llm,cohen_trivy_llm
+open_network,62,64,69,0.5225,0.4379,0.4248,0.7009
+unencrypted,113,86,113,0.7698,0.7694,0.8016,0.7396
+public_storage,21,12,9,0.5755,0.7127,0.5129,0.4577
+broad_iam,17,7,14,0.6703,0.483,0.83,0.656
+missing_logging,71,46,79,0.7002,0.6957,0.8226,0.5736
+hardcoded_secret,2,1,21,0.1439,0.6652,0.1638,0.0851

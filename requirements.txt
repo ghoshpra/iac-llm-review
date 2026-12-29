@@ -1,0 +1,5 @@
+anthropic>=0.40
+pyyaml>=6.0
+matplotlib>=3.7
+checkov>=3.2
+# Trivy is a Go binary, not a pip package: brew install trivy  (or see aquasecurity/trivy releases)

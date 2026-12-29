@@ -1,0 +1,201 @@
+tool,rule_id,rule_name,findings_removed_original,findings_removed_mutated,findings_removed_total
+checkov,CKV_GCP_14,Ensure all Cloud SQL database instance have backup configuration enabled,21,21,42
+trivy,GCP-0024,Enable automated backups to recover from data-loss,21,21,42
+checkov,CKV2_AWS_5,Ensure that Security Groups are attached to another resource,16,16,32
+checkov,CKV2_AWS_8,Ensure that RDS clusters has backup plan of AWS Backup,11,11,22
+checkov,CKV2_GCP_13,Ensure PostgreSQL database flag 'log_duration' is set to 'on',11,11,22
+checkov,CKV_AWS_139,Ensure that RDS clusters have deletion protection enabled,11,11,22
+checkov,CKV_AWS_162,Ensure RDS cluster has IAM authentication enabled,11,11,22
+checkov,CKV_AWS_313,Ensure RDS cluster configured to copy tags to snapshots,11,11,22
+checkov,CKV_AWS_326,Ensure that RDS Aurora Clusters have backtracking enabled,11,11,22
+checkov,CKV_GCP_108,Ensure hostnames are logged for GCP PostgreSQL databases,11,11,22
+checkov,CKV_GCP_109,Ensure the GCP PostgreSQL database log levels are set to ERROR or lower,11,11,22
+checkov,CKV_GCP_51,Ensure PostgreSQL database 'log_checkpoints' flag is set to 'on',11,11,22
+checkov,CKV_GCP_54,Ensure PostgreSQL database 'log_lock_waits' flag is set to 'on',11,11,22
+trivy,AWS-0343,RDS Cluster Deletion Protection Disabled,11,11,22
+trivy,GCP-0014,Temporary file logging should be enabled for all temporary files.,11,11,22
+trivy,GCP-0020,Ensure that logging of lock waits is enabled.,11,11,22
+trivy,GCP-0025,Ensure that logging of checkpoints is enabled.,11,11,22
+checkov,CKV2_AWS_41,Ensure an IAM role is attached to EC2 instance,10,10,20
+checkov,CKV2_AWS_61,Ensure that an S3 bucket has a lifecycle configuration,10,10,20
+checkov,CKV2_AWS_62,Ensure S3 buckets should have event notifications enabled,10,10,20
+checkov,CKV_AWS_126,Ensure that detailed monitoring is enabled for EC2 instances,10,10,20
+checkov,CKV_AWS_135,Ensure that EC2 is EBS optimized,10,10,20
+checkov,CKV_AWS_144,Ensure that S3 bucket has cross-region replication enabled,10,10,20
+checkov,CKV_AWS_23,Ensure every security group and rule has a description,10,10,20
+checkov,CKV_AZURE_24,Ensure that 'Auditing' Retention is 'greater than 90 days' for SQL servers,8,8,16
+checkov,CKV_AZURE_25,Ensure that 'Threat Detection types' is set to 'All',8,8,16
+checkov,CKV_AZURE_27,Ensure that 'Email service and co-administrators' is 'Enabled' for MSSQL servers,8,8,16
+trivy,AZU-0023,Security threat alerts go to subscription owners and co-administrators,8,8,16
+trivy,AZU-0028,No threat detections are set,8,8,16
+checkov,CKV2_AZURE_27,Ensure Azure AD authentication is enabled for Azure SQL (MSSQL),7,7,14
+checkov,CKV2_AZURE_45,Ensure Microsoft SQL server is configured with private endpoint,7,7,14
+checkov,CKV_AWS_21,Ensure all data stored in the S3 bucket have versioning enabled,7,7,14
+trivy,AWS-0090,S3 Data should be versioned,7,7,14
+checkov,CKV2_AZURE_33,Ensure storage account is configured with private endpoint,6,6,12
+checkov,CKV2_AZURE_38,Ensure soft-delete is enabled on Azure storage account,6,6,12
+trivy,AZU-0061,Storage account should have infrastructure encryption enabled,6,6,12
+checkov,CKV_AWS_118,Ensure that enhanced monitoring is enabled for Amazon RDS instances,5,5,10
+checkov,CKV_AWS_273,Ensure access is controlled through SSO and not AWS IAM defined users,5,5,10
+trivy,AWS-0099,Missing description for security group.,5,5,10
+trivy,AWS-0133,Enable Performance Insights to detect potential problems,5,5,10
+trivy,AWS-0143,IAM policies should not be granted directly to users.,5,5,10
+checkov,CKV2_AWS_58,Ensure AWS Neptune cluster deletion protection is enabled,4,4,8
+checkov,CKV_AWS_321,Ensure Redshift clusters use enhanced VPC routing,4,4,8
+checkov,CKV_AWS_361,Ensure that Neptune DB cluster has automated backups enabled with adequate retention,4,4,8
+checkov,CKV_AWS_362,Neptune DB clusters should be configured to copy tags to snapshots,4,4,8
+checkov,CKV_AWS_40,Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.),4,4,8
+trivy,AWS-0077,RDS Cluster and RDS instance should have backup retention longer than default 1 day,4,4,8
+checkov,CKV2_AWS_59,Ensure ElasticSearch/OpenSearch has dedicated master node enabled,3,3,6
+checkov,CKV2_AWS_60,Ensure RDS instance with copy tags to snapshots is enabled,3,3,6
+checkov,CKV2_AZURE_35,Ensure Azure recovery services vault is configured with managed identity,3,3,6
+checkov,CKV_AWS_133,Ensure that RDS instances has backup policy,3,3,6
+checkov,CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,3,3,6
+checkov,CKV_AWS_161,Ensure RDS database has IAM authentication enabled,3,3,6
+checkov,CKV_AWS_248,Ensure that Elasticsearch is not using the default Security Group,3,3,6
+checkov,CKV_AWS_293,Ensure that AWS database instances have deletion protection enabled,3,3,6
+checkov,CKV_AWS_318,Ensure Elasticsearch domains are configured with at least three dedicated master nodes for HA,3,3,6
+checkov,CKV_AWS_37,Ensure Amazon EKS control plane logging is enabled for all log types,3,3,6
+checkov,CKV_AZURE_206,Ensure that Storage Accounts use replication,3,3,6
+trivy,AWS-0038,EKS Clusters should have cluster control plane logging turned on,3,3,6
+trivy,AWS-0042,Domain logging should be enabled for Elastic Search domains,3,3,6
+trivy,AWS-0124,Missing description for security group rule.,3,3,6
+trivy,AWS-0176,RDS IAM Database Authentication Disabled,3,3,6
+trivy,AWS-0177,RDS Deletion Protection Disabled,3,3,6
+trivy,AZU-0010,Trusted Microsoft Services should have bypass access to Storage accounts,3,3,6
+trivy,AZU-0058,Storage account should use geo-redundant replication,3,3,6
+checkov,CKV2_AWS_12,Ensure the default security group of every VPC restricts all traffic,2,2,4
+checkov,CKV2_AWS_16,Ensure that Auto Scaling is enabled on your DynamoDB tables,2,2,4
+checkov,CKV2_AWS_32,Ensure CloudFront distribution has a response headers policy attached,2,2,4
+checkov,CKV2_AWS_42,Ensure AWS CloudFront distribution uses custom SSL certificate,2,2,4
+checkov,CKV2_GCP_20,Ensure MySQL DB instance has point-in-time recovery backup configured,2,2,4
+checkov,CKV_ALI_10,Ensure OSS bucket has versioning enabled,2,2,4
+checkov,CKV_ALI_11,Ensure OSS bucket has transfer Acceleration enabled,2,2,4
+checkov,CKV_AWS_134,Ensure that Amazon ElastiCache Redis clusters have automatic backup turned on,2,2,4
+checkov,CKV_AWS_153,Autoscaling groups should supply tags to launch configurations,2,2,4
+checkov,CKV_AWS_198,Ensure no aws_db_security_group resources exist,2,2,4
+checkov,CKV_AWS_252,Ensure CloudTrail defines an SNS Topic,2,2,4
+checkov,CKV_AWS_305,Ensure CloudFront distribution has a default root object configured,2,2,4
+checkov,CKV_AWS_310,Ensure CloudFront distributions should have origin failover configured,2,2,4
+checkov,CKV_AWS_323,Ensure ElastiCache clusters do not use the default subnet group,2,2,4
+checkov,CKV_AWS_353,Ensure that RDS instances have performance insights enabled,2,2,4
+checkov,CKV_AWS_382,Ensure no security groups allow egress from 0.0.0.0:0 to port -1,2,2,4
+checkov,CKV_AWS_84,Ensure Elasticsearch Domain Logging is enabled,2,2,4
+checkov,CKV_AZURE_13,Ensure App Service Authentication is set on Azure App Service,2,2,4
+checkov,CKV_AZURE_16,Ensure that Register with Azure Active Directory is enabled on App Service,2,2,4
+checkov,CKV_AZURE_164,Ensures that ACR uses signed/trusted images,2,2,4
+checkov,CKV_AZURE_165,Ensure geo-replicated container registries to match multi-region container deployments.,2,2,4
+checkov,CKV_AZURE_166,"Ensure container image quarantine, scan, and mark images verified",2,2,4
+checkov,CKV_AZURE_167,Ensure a retention policy is set to cleanup untagged manifests.,2,2,4
+checkov,CKV_AZURE_17,Ensure the web app has 'Client Certificates (Incoming client certificates)' set,2,2,4
+checkov,CKV_AZURE_18,Ensure that 'HTTP Version' is the latest if used to run the web app,2,2,4
+checkov,CKV_AZURE_213,Ensure that App Service configures health check,2,2,4
+checkov,CKV_AZURE_233,Ensure Azure Container Registry (ACR) is zone redundant,2,2,4
+checkov,CKV_AZURE_237,Ensure dedicated data endpoints are enabled.,2,2,4
+checkov,CKV_AZURE_26,Ensure that 'Send Alerts To' is enabled for MSSQL servers,2,2,4
+checkov,CKV_AZURE_50,Ensure Virtual Machine Extensions are not Installed,2,2,4
+checkov,CKV_AZURE_63,Ensure that App service enables HTTP logging,2,2,4
+checkov,CKV_AZURE_65,Ensure that App service enables detailed error messages,2,2,4
+checkov,CKV_AZURE_66,Ensure that App service enables failed request tracing,2,2,4
+checkov,CKV_AZURE_71,Ensure that Managed identity provider is enabled for app services,2,2,4
+checkov,CKV_AZURE_88,Ensure that app services use Azure Files,2,2,4
+trivy,AWS-0050,Redis cluster should have backup retention turned on,2,2,4
+trivy,AWS-0104,A security group rule should not allow unrestricted egress to any IP address.,2,2,4
+trivy,AZU-0001,Web App accepts incoming client certificate,2,2,4
+trivy,AZU-0002,Web App has registration with AD enabled,2,2,4
+trivy,AZU-0003,App Service authentication is activated,2,2,4
+trivy,AZU-0005,Web App uses the latest HTTP version,2,2,4
+trivy,AZU-0018,At least one email address is set for threat alerts,2,2,4
+trivy,AZU-0068,VM Not Attached To Network,2,2,4
+checkov,CKV2_AWS_19,Ensure that all EIP addresses allocated to a VPC are attached to EC2 instances,1,1,2
+checkov,CKV2_AWS_64,Ensure KMS key Policy is defined,1,1,2
+checkov,CKV2_AZURE_29,Ensure AKS cluster has Azure CNI networking enabled,1,1,2
+checkov,CKV2_AZURE_32,Ensure private endpoint is configured to key vault,1,1,2
+checkov,CKV2_AZURE_42,Ensure Azure PostgreSQL server is configured with private endpoint,1,1,2
+checkov,CKV2_AZURE_44,Ensure Azure MySQL server is configured with private endpoint,1,1,2
+checkov,CKV2_AZURE_7,Ensure that Azure Active Directory Admin is configured,1,1,2
+checkov,CKV_ALI_25,Ensure RDS Instance SQL Collector Retention Period should be greater than 180,1,1,2
+checkov,CKV_ALI_35,Ensure RDS instance has log_duration enabled,1,1,2
+checkov,CKV_AWS_115,Ensure that AWS Lambda function is configured for function-level concurrent execution limit,1,1,2
+checkov,CKV_AWS_116,Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ),1,1,2
+checkov,CKV_AWS_117,Ensure that AWS Lambda function is configured inside a VPC,1,1,2
+checkov,CKV_AWS_127,Ensure that Elastic Load Balancer(s) uses SSL certificates provided by AWS Certificate Manager,1,1,2
+checkov,CKV_AWS_163,Ensure ECR image scanning on push is enabled,1,1,2
+checkov,CKV_AWS_272,Ensure AWS Lambda function is configured to validate code-signing,1,1,2
+checkov,CKV_AWS_28,Ensure DynamoDB point in time recovery (backup) is enabled,1,1,2
+checkov,CKV_AWS_359,Neptune DB clusters should have IAM database authentication enabled,1,1,2
+checkov,CKV_AWS_50,X-Ray tracing is enabled for Lambda,1,1,2
+checkov,CKV_AWS_51,Ensure ECR Image Tags are immutable,1,1,2
+checkov,CKV_AWS_65,Ensure container insights are enabled on ECS cluster,1,1,2
+checkov,CKV_AZURE_102,Ensure that PostgreSQL server enables geo-redundant backups,1,1,2
+checkov,CKV_AZURE_110,Ensure that key vault enables purge protection,1,1,2
+checkov,CKV_AZURE_112,Ensure that key vault key is backed by HSM,1,1,2
+checkov,CKV_AZURE_114,"Ensure that key vault secrets have ""content_type"" set",1,1,2
+checkov,CKV_AZURE_116,Ensure that AKS uses Azure Policies Add-on,1,1,2
+checkov,CKV_AZURE_12,Ensure that Network Security Group Flow Log retention period is 'greater than 90 days',1,1,2
+checkov,CKV_AZURE_126,Ensures that Active Directory is used for authentication for Service Fabric,1,1,2
+checkov,CKV_AZURE_127,Ensure that My SQL server enables Threat detection policy,1,1,2
+checkov,CKV_AZURE_128,Ensure that PostgreSQL server enables Threat detection policy,1,1,2
+checkov,CKV_AZURE_130,Ensure that PostgreSQL server enables infrastructure encryption,1,1,2
+checkov,CKV_AZURE_168,Ensure Azure Kubernetes Cluster (AKS) nodes should use a minimum number of 50 pods.,1,1,2
+checkov,CKV_AZURE_170,Ensure that AKS use the Paid Sku for its SLA,1,1,2
+checkov,CKV_AZURE_19,Ensure that standard pricing tier is selected,1,1,2
+checkov,CKV_AZURE_20,Ensure that security contact 'Phone number' is set,1,1,2
+checkov,CKV_AZURE_21,Ensure that 'Send email notification for high severity alerts' is set to 'On',1,1,2
+checkov,CKV_AZURE_22,Ensure that 'Send email notification for high severity alerts' is set to 'On',1,1,2
+checkov,CKV_AZURE_226,Ensure ephemeral disks are used for OS disks,1,1,2
+checkov,CKV_AZURE_232,Ensure that only critical system pods run on system nodes,1,1,2
+checkov,CKV_AZURE_30,Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server,1,1,2
+checkov,CKV_AZURE_32,Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server,1,1,2
+checkov,CKV_AZURE_36,Ensure 'Trusted Microsoft Services' is enabled for Storage Account access,1,1,2
+checkov,CKV_AZURE_37,Ensure that Activity Log Retention is set 365 days or greater,1,1,2
+checkov,CKV_AZURE_4,Ensure AKS logging to Azure Monitoring is Configured,1,1,2
+checkov,CKV_AZURE_42,Ensure the key vault is recoverable,1,1,2
+checkov,CKV_AZURE_7,Ensure AKS cluster has Network Policy configured,1,1,2
+checkov,CKV_AZURE_94,Ensure that My SQL server enables geo-redundant backups,1,1,2
+checkov,CKV_GCP_1,Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters,1,1,2
+checkov,CKV_GCP_12,Ensure Network Policy is enabled on Kubernetes Engine Clusters,1,1,2
+checkov,CKV_GCP_13,Ensure client certificate authentication to Kubernetes Engine Clusters is disabled,1,1,2
+checkov,CKV_GCP_21,Ensure Kubernetes Clusters are configured with Labels,1,1,2
+checkov,CKV_GCP_23,Ensure Kubernetes Cluster is created with Alias IP ranges enabled,1,1,2
+checkov,CKV_GCP_29,Ensure that Cloud Storage buckets have uniform bucket-level access enabled,1,1,2
+checkov,CKV_GCP_36,Ensure that IP forwarding is not enabled on Instances,1,1,2
+checkov,CKV_GCP_65,Manage Kubernetes RBAC users with Google Groups for GKE,1,1,2
+checkov,CKV_GCP_66,Ensure use of Binary Authorization,1,1,2
+checkov,CKV_GCP_74,Ensure that private_ip_google_access is enabled for Subnet,1,1,2
+checkov,CKV_GCP_78,Ensure Cloud storage has versioning enabled,1,1,2
+checkov,CKV_GCP_8,Ensure Stackdriver Monitoring is set to Enabled on Kubernetes Engine Clusters,1,1,2
+checkov,CKV_GCP_9,Ensure 'Automatic node repair' is enabled for Kubernetes Clusters,1,1,2
+checkov,CKV_OCI_7,Ensure OCI Object Storage bucket can emit object events,1,1,2
+checkov,CKV_OCI_8,Ensure OCI Object Storage has versioning enabled,1,1,2
+trivy,AWS-0024,Point in time recovery should be enabled to protect DynamoDB table,1,1,2
+trivy,AWS-0030,ECR repository has image scans disabled.,1,1,2
+trivy,AWS-0031,ECR images tags shouldn't be mutable.,1,1,2
+trivy,AWS-0034,ECS clusters should have container insights enabled,1,1,2
+trivy,AWS-0053,Load balancer is exposed to the internet.,1,1,2
+trivy,AWS-0066,Lambda functions should have X-Ray tracing enabled,1,1,2
+trivy,AWS-0320,S3 DNS Compliant Bucket Names,1,1,2
+trivy,AZU-0015,Key vault Secret should have a content type set,1,1,2
+trivy,AZU-0016,Key vault should have purge protection enabled,1,1,2
+trivy,AZU-0021,Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server,1,1,2
+trivy,AZU-0024,Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server,1,1,2
+trivy,AZU-0031,Ensure the activity retention log is set to at least a year,1,1,2
+trivy,AZU-0040,Ensure AKS logging to Azure Monitoring is Configured,1,1,2
+trivy,AZU-0043,Ensure AKS cluster has Network Policy configured,1,1,2
+trivy,AZU-0044,Send notification emails for high severity alerts,1,1,2
+trivy,AZU-0045,Enable the standard security center subscription tier,1,1,2
+trivy,AZU-0046,The required contact details should be set for security center,1,1,2
+trivy,AZU-0049,Retention policy for flow logs should be enabled and set to greater than 90 days,1,1,2
+trivy,AZU-0063,Email Alerts Disabled,1,1,2
+trivy,AZU-0066,Ensure AKS cluster has Azure Policy add-on enabled,1,1,2
+trivy,GCP-0002,Ensure that Cloud Storage buckets have uniform bucket-level access enabled,1,1,2
+trivy,GCP-0043,Instances should not have IP forwarding enabled,1,1,2
+trivy,GCP-0049,Clusters should have IP aliasing enabled,1,1,2
+trivy,GCP-0051,Clusters should be configured with Labels,1,1,2
+trivy,GCP-0052,Stackdriver Monitoring should be enabled,1,1,2
+trivy,GCP-0054,Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image,1,1,2
+trivy,GCP-0056,Network Policy should be enabled on GKE clusters,1,1,2
+trivy,GCP-0060,Stackdriver Logging should be enabled,1,1,2
+trivy,GCP-0063,Kubernetes should have 'Automatic repair' enabled,1,1,2
+trivy,GCP-0075,Google Compute Subnetwork with Private Google Access Disabled,1,1,2
+trivy,GCP-0078,Cloud Storage Bucket Versioning Disabled,1,1,2

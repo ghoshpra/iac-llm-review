@@ -1,0 +1,59 @@
+file_id,kics_query,kics_label,target_category,checkov,trivy,llm,any_reviewer,count_checkov,count_trivy,count_llm
+kics/assets/queries/terraform/aws/ami_not_encrypted/test/positive.tf,AMI Not Encrypted,positive,unencrypted,False,False,True,True,0,0,2
+kics/assets/queries/terraform/aws/ami_not_encrypted/test/negative.tf,AMI Not Encrypted,negative,unencrypted,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/positive1.tf,Aurora With Disabled at Rest Encryption,positive,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/aurora_with_disabled_at_rest_encryption/test/negative1.tf,Aurora With Disabled at Rest Encryption,negative,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/batch_job_definition_with_privileged_container_properties/test/positive.tf,Batch Job Definition With Privileged Container Properties,positive,broad_iam,True,False,False,True,1,0,0
+kics/assets/queries/terraform/aws/batch_job_definition_with_privileged_container_properties/test/negative.tf,Batch Job Definition With Privileged Container Properties,negative,broad_iam,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/cloudtrail_log_files_s3_bucket_is_publicly_accessible/test/positive1.tf,CloudTrail Log Files S3 Bucket is Publicly Accessible,positive,missing_logging,True,True,True,True,2,2,2
+kics/assets/queries/terraform/aws/cloudtrail_log_files_s3_bucket_is_publicly_accessible/test/negative.tf,CloudTrail Log Files S3 Bucket is Publicly Accessible,negative,missing_logging,True,True,True,True,2,2,2
+kics/assets/queries/terraform/aws/db_security_group_open_to_large_scope/test/positive.tf,DB Security Group Open To Large Scope,positive,open_network,True,False,False,True,1,0,0
+kics/assets/queries/terraform/aws/db_security_group_open_to_large_scope/test/negative.tf,DB Security Group Open To Large Scope,negative,open_network,True,False,False,True,1,0,0
+kics/assets/queries/terraform/aws/ec2_instance_has_public_ip/test/positive1.tf,EC2 Instance Has Public IP,positive,open_network,True,False,True,True,1,0,1
+kics/assets/queries/terraform/aws/ec2_instance_has_public_ip/test/negative1.tf,EC2 Instance Has Public IP,negative,open_network,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/ec2_instance_monitoring_disabled/test/positive1.tf,EC2 Instance Monitoring Disabled,positive,missing_logging,True,False,False,True,1,0,0
+kics/assets/queries/terraform/aws/ec2_instance_monitoring_disabled/test/negative1.tf,EC2 Instance Monitoring Disabled,negative,missing_logging,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/eks_cluster_has_public_access/test/positive.tf,EKS Cluster Has Public Access,positive,public_storage,True,True,False,True,1,1,0
+kics/assets/queries/terraform/aws/eks_cluster_has_public_access/test/negative.tf,EKS Cluster Has Public Access,negative,public_storage,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/elasticsearch_logs_disabled/test/positive1.tf,Elasticsearch Log Disabled,positive,missing_logging,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/elasticsearch_logs_disabled/test/negative1.tf,Elasticsearch Log Disabled,negative,missing_logging,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_iam_AddUserToGroup/test/positive1.tf,Group With Privilege Escalation By Actions 'iam:AddUserToGroup',positive,broad_iam,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_iam_AddUserToGroup/test/negative1.tf,Group With Privilege Escalation By Actions 'iam:AddUserToGroup',negative,broad_iam,True,True,False,True,2,1,0
+kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/positive1.tf,Group With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',positive,broad_iam,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/group_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/negative1.tf,Group With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',negative,broad_iam,True,True,False,True,2,1,0
+kics/assets/queries/terraform/aws/http_port_open/test/positive1.tf,HTTP Port Open To Internet,positive,open_network,True,True,True,True,7,1,4
+kics/assets/queries/terraform/aws/http_port_open/test/negative1.tf,HTTP Port Open To Internet,negative,open_network,True,True,True,True,6,3,2
+kics/assets/queries/terraform/aws/neptune_database_cluster_encryption_disabled/test/positive.tf,Neptune Database Cluster Encryption Disabled,positive,unencrypted,True,True,True,True,2,2,2
+kics/assets/queries/terraform/aws/neptune_database_cluster_encryption_disabled/test/negative.tf,Neptune Database Cluster Encryption Disabled,negative,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/redis_not_compliant/test/positive.tf,Redis Not Compliant,positive,unencrypted,False,False,True,True,0,0,1
+kics/assets/queries/terraform/aws/redis_not_compliant/test/negative.tf,Redis Not Compliant,negative,unencrypted,False,False,True,True,0,0,1
+kics/assets/queries/terraform/aws/redshift_using_default_port/test/positive1.tf,Redshift Using Default Port,positive,open_network,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/redshift_using_default_port/test/negative1.tf,Redshift Using Default Port,negative,open_network,False,False,False,False,0,0,0
+kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_iam_CreateLoginProfile/test/positive1.tf,Role With Privilege Escalation By Actions 'iam:CreateLoginProfile',positive,broad_iam,True,False,True,True,1,0,1
+kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_iam_CreateLoginProfile/test/negative1.tf,Role With Privilege Escalation By Actions 'iam:CreateLoginProfile',negative,broad_iam,True,True,False,True,2,1,0
+kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/positive1.tf,Role With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',positive,broad_iam,True,False,True,True,1,0,1
+kics/assets/queries/terraform/aws/role_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode/test/negative1.tf,Role With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',negative,broad_iam,True,True,False,True,2,1,0
+kics/assets/queries/terraform/aws/secure_ciphers_disabled/test/positive.tf,Secure Ciphers Disabled,positive,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/secure_ciphers_disabled/test/negative1.tf,Secure Ciphers Disabled,negative,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/aws/security_group_without_description/test/positive1.tf,Security Group Without Description,positive,open_network,True,True,False,True,2,1,0
+kics/assets/queries/terraform/aws/security_group_without_description/test/negative1.tf,Security Group Without Description,negative,open_network,True,False,False,True,1,0,0
+kics/assets/queries/terraform/azure/activity_log_alert_for_create_policy_assignment_not_configured/test/positive1.tf,Beta - Activity Log Alert For Create Policy Assignment Not Configured,positive,missing_logging,False,False,False,False,0,0,0
+kics/assets/queries/terraform/azure/activity_log_alert_for_create_policy_assignment_not_configured/test/negative1.tf,Beta - Activity Log Alert For Create Policy Assignment Not Configured,negative,missing_logging,False,False,False,False,0,0,0
+kics/assets/queries/terraform/azure/activity_log_alert_for_delete_security_solution_not_configured/test/positive1.tf,Beta - Activity Log Alert For Delete Security Solution Not Configured,positive,missing_logging,False,False,False,False,0,0,0
+kics/assets/queries/terraform/azure/activity_log_alert_for_delete_security_solution_not_configured/test/negative1.tf,Beta - Activity Log Alert For Delete Security Solution Not Configured,negative,missing_logging,False,False,False,False,0,0,0
+kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/positive.tf,Admin User Enabled For Container Registry,positive,broad_iam,True,False,True,True,1,0,1
+kics/assets/queries/terraform/azure/admin_user_enabled_for_container_registry/test/negative.tf,Admin User Enabled For Container Registry,negative,broad_iam,False,False,False,False,0,0,0
+kics/assets/queries/terraform/azure/disk_encryption_on_managed_disk_disabled/test/positive.tf,Beta - Disk Encryption On Managed Disk Disabled,positive,unencrypted,True,False,True,True,1,0,1
+kics/assets/queries/terraform/azure/disk_encryption_on_managed_disk_disabled/test/negative.tf,Beta - Disk Encryption On Managed Disk Disabled,negative,unencrypted,True,False,False,True,1,0,0
+kics/assets/queries/terraform/azure/rdp_is_exposed_to_the_internet/test/positive.tf,RDP Is Exposed To The Internet,positive,open_network,True,True,True,True,6,7,11
+kics/assets/queries/terraform/azure/rdp_is_exposed_to_the_internet/test/negative.tf,RDP Is Exposed To The Internet,negative,open_network,True,True,True,True,3,4,7
+kics/assets/queries/terraform/azure/sql_server_ingress_from_any_ip/test/positive1.tf,SQLServer Ingress From Any IP,positive,open_network,True,False,True,True,1,0,1
+kics/assets/queries/terraform/azure/sql_server_ingress_from_any_ip/test/negative1.tf,SQLServer Ingress From Any IP,negative,open_network,False,False,True,True,0,0,2
+kics/assets/queries/terraform/azure/storage_account_without_cmk/test/positive.tf,Beta - Storage Account Without CMK,positive,unencrypted,True,True,True,True,1,1,1
+kics/assets/queries/terraform/azure/storage_account_without_cmk/test/negative1.tf,Beta - Storage Account Without CMK,negative,unencrypted,True,True,False,True,1,1,0
+kics/assets/queries/terraform/gcp/google_project_iam_member_service_account_has_token_creator_or_account_user_role/test/positive.tf,Google Project IAM Member Service Account has Token Creator or Account User Role,positive,broad_iam,True,True,True,True,2,2,2
+kics/assets/queries/terraform/gcp/google_project_iam_member_service_account_has_token_creator_or_account_user_role/test/negative.tf,Google Project IAM Member Service Account has Token Creator or Account User Role,negative,broad_iam,True,False,True,True,1,0,1
+kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/positive.tf,Beta - SQL DB Instance With Exposed Trace Logs,positive,missing_logging,False,False,True,True,0,0,5
+kics/assets/queries/terraform/gcp/sql_db_instance_with_exposed_trace_logs/test/negative.tf,Beta - SQL DB Instance With Exposed Trace Logs,negative,missing_logging,False,False,True,True,0,0,3
+kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/positive.tf,Beta - SQL DB Instance With Unrecommended Error Logging Threshold,positive,missing_logging,True,True,True,True,3,3,3
+kics/assets/queries/terraform/gcp/sql_db_instance_with_unrecommended_error_logging_threshold/test/negative.tf,Beta - SQL DB Instance With Unrecommended Error Logging Threshold,negative,missing_logging,True,True,True,True,7,7,8

@@ -1,0 +1,41 @@
+kics_query,category,suggested_category,kics_category,n_files,notes
+AMI Not Encrypted,unencrypted,unencrypted,Encryption,2,ebs_block_device encrypted at rest
+AWS EIP not attached to any instance,excluded,other,Resource Management,2,"changed from other; unused EIP hygiene/cost, no exposure"
+Admin User Enabled For Container Registry,broad_iam,broad_iam,Access Control,2,ACR admin_enabled shared privileged account
+Aurora With Disabled at Rest Encryption,unencrypted,unencrypted,Encryption,2,RDS Aurora storage_encrypted
+Auto Scaling Group With No Associated ELB,excluded,other,Availability,2,changed from other; availability/redundancy excluded by codebook
+Azure Active Directory Authentication,other,other,Access Control,2,Service Fabric AAD auth config; matches CKV2_AZURE_7
+Batch Job Definition With Privileged Container Properties,other,broad_iam,Insecure Configurations,2,changed from broad_iam; privileged container listed as other in codebook
+Beta - Activity Log Alert For Create Policy Assignment Not Configured,missing_logging,missing_logging,Observability,2,audit-trail alerting; borderline other/logging-control list
+Beta - Activity Log Alert For Delete Security Solution Not Configured,missing_logging,missing_logging,Observability,2,audit-trail alerting; borderline other/logging-control list
+Beta - Disk Encryption On Managed Disk Disabled,unencrypted,unencrypted,Encryption,2,Azure managed disk encryption_set_id CMK
+Beta - Recovery Services Vault Without Soft Delete,excluded,other,Backup,2,changed from other; deletion/backup protection excluded by codebook
+Beta - SQL DB Instance With Exposed Trace Logs,other,missing_logging,Insecure Defaults,2,changed from missing_logging; SQL Server trace flag 3625 masks errors
+Beta - SQL DB Instance With Unrecommended Error Logging Threshold,missing_logging,missing_logging,Observability,2,PostgreSQL log_min_error_statement database logging
+Beta - Storage Account Without CMK,unencrypted,unencrypted,Encryption,2,missing CMK counts as unencrypted (severity low) in codebook
+CloudTrail Log Files S3 Bucket is Publicly Accessible,public_storage,missing_logging,Observability,2,changed from missing_logging; S3 bucket acl public-read
+DB Security Group Open To Large Scope,open_network,open_network,Networking and Firewall,2,overly broad DB SG CIDR; test fixture uses /24
+Default Azure Storage Account Network Access Is Too Permissive,open_network,other,Insecure Defaults,2,changed from other; network_rules default_action = Allow
+DynamoDB Table Point In Time Recovery Disabled,excluded,other,Best Practices,2,changed from other; backup/recovery setting excluded by codebook
+EC2 Instance Has Public IP,open_network,open_network,Networking and Firewall,2,associate_public_ip_address = true on EC2
+EC2 Instance Monitoring Disabled,excluded,missing_logging,Observability,2,changed from missing_logging; EC2 metrics not on logging-control list
+EC2 Not EBS Optimized,excluded,other,Best Practices,2,changed from other; performance/sizing setting excluded by codebook
+ECS Cluster with Container Insights Disabled,excluded,other,Observability,2,changed from other; ECS not on logging-control list (matches CKV_AWS_65)
+EKS Cluster Has Public Access,open_network,public_storage,Insecure Configurations,2,changed from public_storage; public K8s API endpoint (matches AWS-0040)
+Elasticsearch Log Disabled,excluded,missing_logging,Observability,2,changed from missing_logging; ES slow logs not on logging-control list
+Google Project IAM Member Service Account has Token Creator or Account User Role,broad_iam,broad_iam,Access Control,2,over-privileged service account IAM role binding
+Group With Privilege Escalation By Actions 'iam:AddUserToGroup',broad_iam,broad_iam,Access Control,2,IAM privilege escalation action on group policy
+Group With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',broad_iam,broad_iam,Access Control,2,IAM privilege escalation action on group policy
+HTTP Port Open To Internet,open_network,open_network,Networking and Firewall,2,SG port 80 from 0.0.0.0/0 or ::/0 (matches CKV_AWS_260)
+Neptune Database Cluster Encryption Disabled,unencrypted,unencrypted,Encryption,2,Neptune storage_encrypted at rest
+RDP Is Exposed To The Internet,open_network,open_network,Networking and Firewall,2,RDP port 3389 open to public
+RDS With Backup Disabled,excluded,other,Backup,2,changed from other; backup_retention_period excluded by codebook
+Redis Not Compliant,unencrypted,unencrypted,Encryption,2,outdated Redis engine_version (PCI DSS / TLS); overlaps other
+Redshift Cluster Without VPC,open_network,other,Insecure Configurations,2,changed from other; lacks VPC subnet/SG isolation (cf. CKV_AWS_321)
+Redshift Using Default Port,other,open_network,Networking and Firewall,2,"changed from open_network; default port hardening, not public exposure"
+Role With Privilege Escalation By Actions 'iam:CreateLoginProfile',broad_iam,broad_iam,Access Control,2,IAM privilege escalation action on role policy
+Role With Privilege Escalation By Actions 'lambda:UpdateFunctionCode',broad_iam,broad_iam,Access Control,2,IAM privilege escalation action on role policy
+S3 Bucket with Unsecured CORS Rule,other,other,Insecure Configurations,2,permissive CORS rule; borderline public_storage
+SQLServer Ingress From Any IP,open_network,open_network,Networking and Firewall,2,Azure SQL firewall 0.0.0.0-255.255.255.255
+Secure Ciphers Disabled,unencrypted,unencrypted,Encryption,2,CloudFront minimum_protocol_version SSLv3
+Security Group Without Description,excluded,open_network,Best Practices,2,changed from open_network; metadata hygiene (matches AWS-0124)

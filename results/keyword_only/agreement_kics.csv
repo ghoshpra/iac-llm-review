@@ -1,0 +1,5 @@
+reviewer,n_positive,detected,detection_rate,detection_ci_low,detection_ci_high,n_negative,negatives_with_same_category,negatives_with_same_category_rate,negatives_with_same_category_ci_low,negatives_with_same_category_ci_high,n_pairs,discriminated,discrimination_rate,discrimination_ci_low,discrimination_ci_high,strict_discriminated,strict_discrimination_rate,strict_discrimination_ci_low,strict_discrimination_ci_high
+checkov,25,20,0.8,0.6087,0.9114,25,17,0.68,0.4841,0.828,25,7,0.28,0.1428,0.4758,3,0.12,0.0417,0.2996
+trivy,25,12,0.48,0.3003,0.665,25,12,0.48,0.3003,0.665,25,4,0.16,0.064,0.3465,2,0.08,0.0222,0.2497
+llm,25,22,0.88,0.7004,0.9583,25,10,0.4,0.234,0.5926,25,16,0.64,0.4452,0.7975,12,0.48,0.3003,0.665
+any_reviewer,25,23,0.92,0.7503,0.9778,25,20,0.8,0.6087,0.9114,25,,,,,,,,

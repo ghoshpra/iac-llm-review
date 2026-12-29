@@ -1,0 +1,42 @@
+tool,rule_id,rule_name,findings_removed_original,findings_removed_mutated,findings_removed_total
+checkov,CKV_GCP_14,Ensure all Cloud SQL database instance have backup configuration enabled,21,21,42
+trivy,GCP-0024,Enable automated backups to recover from data-loss,21,21,42
+checkov,CKV2_AWS_8,Ensure that RDS clusters has backup plan of AWS Backup,11,11,22
+checkov,CKV_AWS_139,Ensure that RDS clusters have deletion protection enabled,11,11,22
+checkov,CKV_AWS_313,Ensure RDS cluster configured to copy tags to snapshots,11,11,22
+trivy,AWS-0343,RDS Cluster Deletion Protection Disabled,11,11,22
+checkov,CKV_AWS_144,Ensure that S3 bucket has cross-region replication enabled,10,10,20
+checkov,CKV_AZURE_24,Ensure that 'Auditing' Retention is 'greater than 90 days' for SQL servers,8,8,16
+checkov,CKV_AWS_21,Ensure all data stored in the S3 bucket have versioning enabled,7,7,14
+checkov,CKV2_AWS_58,Ensure AWS Neptune cluster deletion protection is enabled,4,4,8
+checkov,CKV_AWS_361,Ensure that Neptune DB cluster has automated backups enabled with adequate retention,4,4,8
+checkov,CKV_AWS_362,Neptune DB clusters should be configured to copy tags to snapshots,4,4,8
+trivy,AWS-0077,RDS Cluster and RDS instance should have backup retention longer than default 1 day,4,4,8
+checkov,CKV2_AWS_60,Ensure RDS instance with copy tags to snapshots is enabled,3,3,6
+checkov,CKV_AWS_133,Ensure that RDS instances has backup policy,3,3,6
+checkov,CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,3,3,6
+checkov,CKV_AWS_293,Ensure that AWS database instances have deletion protection enabled,3,3,6
+checkov,CKV_AZURE_206,Ensure that Storage Accounts use replication,3,3,6
+trivy,AWS-0177,RDS Deletion Protection Disabled,3,3,6
+trivy,AZU-0058,Storage account should use geo-redundant replication,3,3,6
+checkov,CKV2_AWS_16,Ensure that Auto Scaling is enabled on your DynamoDB tables,2,2,4
+checkov,CKV2_GCP_20,Ensure MySQL DB instance has point-in-time recovery backup configured,2,2,4
+checkov,CKV_ALI_10,Ensure OSS bucket has versioning enabled,2,2,4
+checkov,CKV_AWS_134,Ensure that Amazon ElastiCache Redis clusters have automatic backup turned on,2,2,4
+checkov,CKV_AWS_153,Autoscaling groups should supply tags to launch configurations,2,2,4
+checkov,CKV_AZURE_165,Ensure geo-replicated container registries to match multi-region container deployments.,2,2,4
+checkov,CKV_AZURE_167,Ensure a retention policy is set to cleanup untagged manifests.,2,2,4
+trivy,AWS-0050,Redis cluster should have backup retention turned on,2,2,4
+checkov,CKV_ALI_25,Ensure RDS Instance SQL Collector Retention Period should be greater than 180,1,1,2
+checkov,CKV_AWS_28,Ensure DynamoDB point in time recovery (backup) is enabled,1,1,2
+checkov,CKV_AWS_51,Ensure ECR Image Tags are immutable,1,1,2
+checkov,CKV_AZURE_102,Ensure that PostgreSQL server enables geo-redundant backups,1,1,2
+checkov,CKV_AZURE_12,Ensure that Network Security Group Flow Log retention period is 'greater than 90 days',1,1,2
+checkov,CKV_AZURE_37,Ensure that Activity Log Retention is set 365 days or greater,1,1,2
+checkov,CKV_AZURE_94,Ensure that My SQL server enables geo-redundant backups,1,1,2
+checkov,CKV_GCP_78,Ensure Cloud storage has versioning enabled,1,1,2
+checkov,CKV_OCI_8,Ensure OCI Object Storage has versioning enabled,1,1,2
+trivy,AWS-0031,ECR images tags shouldn't be mutable.,1,1,2
+trivy,AZU-0031,Ensure the activity retention log is set to at least a year,1,1,2
+trivy,AZU-0049,Retention policy for flow logs should be enabled and set to greater than 90 days,1,1,2
+trivy,GCP-0078,Cloud Storage Bucket Versioning Disabled,1,1,2

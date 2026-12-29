@@ -1,0 +1,83 @@
+seed: 42
+
+paths:
+  cache: .cache          # cloned repos
+  corpus: corpus         # original/, mutated/, manifest.csv, pins.json, mutation_map.json
+  labels: labels
+  runs: runs             # raw tool + LLM output, normalized findings
+  results: results       # metrics, figures
+  raw_runs: runs         # raw Checkov, Trivy and LLM output, shared by all variants
+
+sources:
+  terragoat:
+    url: https://github.com/bridgecrewio/terragoat
+    commit: "729f8da62c6a85ce4af5ad3d123de97776d954c4"   # frozen from corpus/pins.json
+    glob: "terraform/**/*.tf"
+    scope: dir           # review unit = one directory (module)
+  kics:
+    url: https://github.com/Checkmarx/kics
+    commit: "535abc54eb2aa5e09b2800e0a008b10e2bf2296b"
+    glob: "assets/queries/terraform/**/test/**/*.tf"
+    scope: file          # review unit = one test file
+    providers: [aws, azure, gcp]
+    max_queries: 40      # random sample of KICS queries (seeded); lower this if you're behind
+    max_files_per_query: 1   # 1 positive + 1 negative per query
+    include_negative: true
+
+scanners:
+  checkov:
+    cmd: checkov
+    extra_args: []
+  trivy:
+    cmd: trivy
+    extra_args: ["--misconfig-scanners", "terraform"]
+
+llm:
+  model: claude-sonnet-5-6     # set to the exact model ID you use; report it in the paper
+  prompt: prompts/reviewer_system.txt
+  runs: 3
+  max_tokens: 64000
+  workers: 4
+  max_retries: 5
+  price_in_per_mtok: 2         # USD per million input tokens, from Anthropic's pricing page
+  price_out_per_mtok: 10       # USD per million output tokens
+
+mappings:
+  rule_map: mappings/rule_map.csv                    # your reviewed rule -> category map (overrides keywords)
+  rule_map_suggested: mappings/rule_map_suggested.csv  # written by `normalize`
+  kics_query_map: mappings/kics_query_map.csv          # KICS query -> category; written by `agreement`, verify it
+  rule_map_audit: mappings/rule_map_audit.csv          # blind audit sample, written once by `audit`
+
+use_exclusion_terms: false   # manual run: the rule map already covers every rule
+scope_exclusion_terms:       # case-insensitive substring of the rule name; only for rules the map does not cover
+  - backup
+  - retention
+  - deletion protection
+  - termination protection
+  - versioning
+  - tag
+  - cost
+  - budget
+  - auto scaling
+  - availability zone
+  - multi-az
+  - replica
+  - snapshot copy
+
+variants:                    # run one with `python iacr.py --variant NAME <command>`
+  keyword_only:
+    rule_map: mappings/variants/empty_rule_map.csv
+    use_exclusion_terms: false
+    results: results/keyword_only
+    runs: runs/keyword_only
+  keyword_scoped:
+    rule_map: mappings/variants/empty_rule_map.csv
+    use_exclusion_terms: true
+    results: results/keyword_scoped
+    runs: runs/keyword_scoped
+  keyword_scoped_keyword_kics:    # sensitivity: keyword-scoped rules with the original keyword-generated KICS map
+    rule_map: mappings/variants/empty_rule_map.csv
+    use_exclusion_terms: true
+    kics_query_map: mappings/variants/kics_query_map_keyword.csv
+    results: results/keyword_scoped_keyword_kics
+    runs: runs/keyword_scoped

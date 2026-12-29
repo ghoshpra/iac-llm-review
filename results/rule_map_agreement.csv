@@ -1,0 +1,10 @@
+category,n,pct_agreement,cohen_kappa,n_author,n_map
+overall,80,0.8125,0.7699,,
+open_network,80,0.975,0.8947,12,10
+unencrypted,80,0.975,0.9134,14,14
+public_storage,80,1.0,1.0,3,3
+broad_iam,80,1.0,1.0,3,3
+missing_logging,80,0.925,0.6875,14,8
+hardcoded_secret,80,1.0,1.0,1,1
+other,80,0.925,0.6875,14,8
+excluded,80,0.825,0.6146,19,33

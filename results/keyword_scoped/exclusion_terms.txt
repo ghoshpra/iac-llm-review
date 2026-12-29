@@ -1,0 +1,13 @@
+backup
+retention
+deletion protection
+termination protection
+versioning
+tag
+cost
+budget
+auto scaling
+availability zone
+multi-az
+replica
+snapshot copy

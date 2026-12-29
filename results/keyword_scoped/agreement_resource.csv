@@ -1,0 +1,5 @@
+comparison,n_resources,pct_agreement,cohen_kappa,fleiss_kappa
+checkov vs trivy,301,0.8073,0.6082,
+checkov vs llm,301,0.7608,0.491,
+trivy vs llm,301,0.7674,0.5306,
+checkov vs trivy vs llm,301,0.6678,,0.541

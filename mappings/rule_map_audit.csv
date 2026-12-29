@@ -1,0 +1,81 @@
+tool,rule_id,rule_name,author_category,notes
+checkov,CKV2_AWS_16,Ensure that Auto Scaling is enabled on your DynamoDB tables,excluded,scaling setting
+checkov,CKV2_AWS_5,Ensure that Security Groups are attached to another resource,excluded,"unused resource hygiene, no active exposure"
+checkov,CKV2_AWS_58,Ensure AWS Neptune cluster deletion protection is enabled,excluded,deletion protection excluded by codebook
+checkov,CKV2_AWS_59,Ensure ElasticSearch/OpenSearch has dedicated master node enabled,excluded,availability/redundancy excluded by codebook
+checkov,CKV2_AZURE_45,Ensure Microsoft SQL server is configured with private endpoint,open_network,restricts SQL access to private endpoint
+checkov,CKV2_AZURE_47,Ensure storage account is configured without blob anonymous access,public_storage,anonymous blob access
+checkov,CKV2_AZURE_7,Ensure that Azure Active Directory Admin is configured,other,"AAD auth config, not overly broad permissions"
+checkov,CKV_ALI_10,Ensure OSS bucket has versioning enabled,excluded,bucket versioning excluded by codebook
+checkov,CKV_ALI_30,Ensure RDS instance auto upgrades for minor versions,other,auto upgrades/patching listed as other in codebook
+checkov,CKV_ALI_4,Ensure Action Trail Logging for all regions,missing_logging,audit trail logging (ActionTrail)
+checkov,CKV_ALI_5,Ensure Action Trail Logging for all events,missing_logging,audit trail event coverage (ActionTrail)
+checkov,CKV_AWS_127,Ensure that Elastic Load Balancer(s) uses SSL certificates provided by AWS Certificate Manager,unencrypted,TLS/SSL certificate management via ACM
+checkov,CKV_AWS_130,Ensure VPC subnets do not assign public IP by default,open_network,default public IP assignment
+checkov,CKV_AWS_144,Ensure that S3 bucket has cross-region replication enabled,excluded,replication; screenshot example
+checkov,CKV_AWS_145,Ensure that S3 buckets are encrypted with KMS by default,unencrypted,KMS encryption
+checkov,CKV_AWS_16,Ensure all data stored in the RDS is securely encrypted at rest,unencrypted,encryption at rest
+checkov,CKV_AWS_17,Ensure all data stored in RDS is not publicly accessible,open_network,public DB network exposure; auth still required
+checkov,CKV_AWS_174,Verify CloudFront Distribution Viewer Certificate is using TLS v1.2 or higher,unencrypted,TLS version enforcement
+checkov,CKV_AWS_252,Ensure CloudTrail defines an SNS Topic,missing_logging,CloudTrail notification delivery; borderline excluded
+checkov,CKV_AWS_260,Ensure no security groups allow ingress from 0.0.0.0:0 to port 80,open_network,SG port 80; codebook exempts only public LBs
+checkov,CKV_AWS_286,Ensure IAM policies does not allow privilege escalation,broad_iam,IAM privilege escalation permissions
+checkov,CKV_AWS_289,Ensure IAM policies does not allow permissions management / resource exposure without constraints,broad_iam,unconstrained IAM permissions management
+checkov,CKV_AWS_305,Ensure CloudFront distribution has a default root object configured,excluded,web default object config; indirect security impact
+checkov,CKV_AWS_310,Ensure CloudFront distributions should have origin failover configured,excluded,origin failover/redundancy excluded by codebook
+checkov,CKV_AWS_313,Ensure RDS cluster configured to copy tags to snapshots,excluded,tags excluded by codebook
+checkov,CKV_AWS_321,Ensure Redshift clusters use enhanced VPC routing,open_network,forces Redshift traffic inside VPC
+checkov,CKV_AWS_327,Ensure RDS Clusters are encrypted using KMS CMKs,unencrypted,KMS CMK encryption
+checkov,CKV_AWS_34,Ensure CloudFront distribution ViewerProtocolPolicy is set to HTTPS,unencrypted,HTTPS enforcement in transit
+checkov,CKV_AWS_353,Ensure that RDS instances have performance insights enabled,excluded,"perf metrics, not DB audit log; borderline missing_logging"
+checkov,CKV_AWS_45,Ensure no hard-coded secrets exist in lambda environment,hardcoded_secret,hardcoded secrets in Lambda env
+checkov,CKV_AWS_5,Ensure all data stored in the Elasticsearch is securely encrypted at rest,unencrypted,encryption at rest
+checkov,CKV_AWS_65,Ensure container insights are enabled on ECS cluster,excluded,excluded; ECS not on codebook logging-control list
+checkov,CKV_AWS_67,Ensure CloudTrail is enabled in all Regions,missing_logging,CloudTrail coverage across regions
+checkov,CKV_AWS_8,Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted,unencrypted,EBS encryption at rest
+checkov,CKV_AZURE_1,Ensure Azure Instance does not use basic authentication(Use SSH Key Instead),other,auth hardening (SSH key vs password)
+checkov,CKV_AZURE_115,Ensure that AKS enables private clusters,open_network,private AKS cluster avoids public API endpoint
+checkov,CKV_AZURE_147,Ensure PostgreSQL is using the latest version of TLS encryption,unencrypted,TLS version enforcement
+checkov,CKV_AZURE_15,Ensure web app is using the latest version of TLS encryption,unencrypted,TLS version enforcement
+checkov,CKV_AZURE_166,"Ensure container image quarantine, scan, and mark images verified",other,container image scanning and verification
+checkov,CKV_AZURE_30,Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server,missing_logging,PostgreSQL audit/checkpoint logging
+checkov,CKV_AZURE_32,Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server,other,"DB rate-limiting/DoS control, not logging"
+checkov,CKV_AZURE_39,Ensure that no custom subscription owner roles are created,broad_iam,custom subscription owner role
+checkov,CKV_AZURE_40,Ensure that the expiration date is set on all keys,other,"key expiration hygiene, akin to key rotation"
+checkov,CKV_AZURE_54,Ensure MySQL is using the latest version of TLS encryption,unencrypted,TLS version enforcement
+checkov,CKV_AZURE_63,Ensure that App service enables HTTP logging,excluded,excluded; App Service not on codebook logging-control list
+checkov,CKV_AZURE_77,Ensure that UDP Services are restricted from the Internet ,open_network,restricts UDP services from internet
+checkov,CKV_AZURE_78,Ensure FTP deployments are disabled,other,disables FTP deployments; overlaps unencrypted plaintext
+checkov,CKV_AZURE_93,Ensure that managed disks use a specific set of disk encryption sets for the customer-managed key encryption,unencrypted,CMK disk encryption set
+checkov,CKV_GCP_111,Ensure GCP PostgreSQL logs SQL statements,missing_logging,PostgreSQL SQL statement logging
+checkov,CKV_GCP_15,Ensure that BigQuery datasets are not anonymously or publicly accessible,public_storage,public/anonymous BigQuery dataset access
+checkov,CKV_GCP_2,Ensure Google compute firewall ingress does not allow unrestricted ssh access,open_network,unrestricted SSH firewall ingress
+checkov,CKV_GCP_26,Ensure that VPC Flow Logs is enabled for every subnet in a VPC Network,missing_logging,VPC flow logs
+checkov,CKV_GCP_29,Ensure that Cloud Storage buckets have uniform bucket-level access enabled,other,uniform bucket IAM/ACL consistency control
+checkov,CKV_GCP_34,Ensure that no instance in the project overrides the project setting for enabling OSLogin(OSLogin needs to be enabled in project metadata for all instances),other,OSLogin centralized SSH auth hardening
+checkov,CKV_GCP_37,Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK),unencrypted,CSEK disk encryption
+checkov,CKV_GCP_53,Ensure PostgreSQL database 'log_disconnections' flag is set to 'on',missing_logging,PostgreSQL audit/disconnection logging
+checkov,CKV_GCP_64,Ensure clusters are created with Private Nodes,open_network,private nodes avoid public IPs
+checkov,CKV_OCI_10,Ensure OCI Object Storage is not Public,public_storage,public OCI Object Storage bucket
+checkov,CKV_OCI_7,Ensure OCI Object Storage bucket can emit object events,missing_logging,bucket event telemetry; borderline excluded
+trivy,AWS-0027,EBS volume encryption should use Customer Managed Keys,unencrypted,CMK EBS encryption
+trivy,AWS-0031,ECR images tags shouldn't be mutable.,other,immutable image tags prevent supply-chain tampering
+trivy,AWS-0040,EKS Clusters should have the public access disabled,open_network,disables public EKS endpoint access
+trivy,AWS-0077,RDS Cluster and RDS instance should have backup retention longer than default 1 day,excluded,backup retention excluded by codebook
+trivy,AWS-0090,S3 Data should be versioned,excluded,S3 versioning excluded by codebook
+trivy,AWS-0124,Missing description for security group rule.,excluded,"metadata/description hygiene, like tags"
+trivy,AZU-0014,Ensure that the expiration date is set on all keys,other,"key expiration hygiene, akin to key rotation"
+trivy,AZU-0015,Key vault Secret should have a content type set,excluded,secret content-type metadata only
+trivy,AZU-0017,Key Vault Secret should have an expiration date set,other,"secret expiration hygiene, akin to key rotation"
+trivy,AZU-0022,Ensure databases are not publicly accessible,open_network,public DB network exposure; auth still required
+trivy,AZU-0028,No threat detections are set,missing_logging,threat detection/alerting; borderline other
+trivy,AZU-0031,Ensure the activity retention log is set to at least a year,missing_logging,"audit log retention duration, not backup retention"
+trivy,AZU-0057,Storage account should have logging enabled,missing_logging,storage account logging
+trivy,AZU-0065,Ensure AKS cluster has private cluster enabled,open_network,private AKS cluster avoids public API endpoint
+trivy,GCP-0023,Contained database authentication should be disabled,other,DB authentication hardening
+trivy,GCP-0024,Enable automated backups to recover from data-loss,excluded,automated backups excluded by codebook
+trivy,GCP-0025,Ensure that logging of checkpoints is enabled.,missing_logging,database checkpoint logging
+trivy,GCP-0029,VPC flow logs should be enabled for all subnetworks,missing_logging,VPC flow logs
+trivy,GCP-0030,Disable project-wide SSH keys for all instances,other,"SSH auth hardening, akin to OSLogin"
+trivy,GCP-0051,Clusters should be configured with Labels,excluded,labels/tags excluded by codebook
+trivy,GCP-0052,Stackdriver Monitoring should be enabled,excluded,excluded; GKE not on codebook logging-control list

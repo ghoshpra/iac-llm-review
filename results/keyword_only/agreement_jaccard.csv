@@ -1,0 +1,5 @@
+comparison,n_a,n_b,n_both,jaccard
+checkov vs trivy,379,253,208,0.4906
+checkov vs llm,379,305,210,0.443
+trivy vs llm,253,305,158,0.395
+checkov vs trivy vs llm,,,150,0.2935

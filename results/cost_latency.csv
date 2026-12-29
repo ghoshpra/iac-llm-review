@@ -1,0 +1,4 @@
+reviewer,median_seconds_per_file,total_seconds,cost_usd_per_file
+checkov,0.938,86.9,0.0
+trivy,0.259,24.8,0.0
+llm (per run),7.293,3626.4,0.0208
